@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SudoStudy Demo</title>
+  <meta name="description" content="Try a small slice of SudoStudy: one Security+ module, practice questions, flashcards and a guided terminal lab.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script src="../assets/theme.js"></script>
+  <script type="module" src="../assets/demo.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="../"><span class="brand-mark">$_</span>SudoStudy</a>
+      <nav>
+        <a href="../">Overview</a>
+        <a href="./" aria-current="page">Demo</a>
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch light or dark theme"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M12 3a9 9 0 0 1 0 18" fill="currentColor"/></svg></button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="demo-head">
+      <h1>SudoStudy demo</h1>
+      <p>A small slice of the full app. Nothing to install, no account, and nothing leaves your browser.</p>
+    </div>
+    <div class="banner">Demo content: one Security+ module (part of objective 4.5), four practice questions, six flashcards and one lab. The full app covers every exam domain.</div>
+
+    <div class="tabs" role="tablist" aria-label="Demo tools">
+      <button role="tab" id="tab-module" aria-controls="view" aria-selected="true" data-tab="module">Module</button>
+      <button role="tab" id="tab-practice" aria-controls="view" aria-selected="false" data-tab="practice">Practice</button>
+      <button role="tab" id="tab-cards" aria-controls="view" aria-selected="false" data-tab="cards">Flashcards</button>
+      <button role="tab" id="tab-lab" aria-controls="view" aria-selected="false" data-tab="lab">Lab</button>
+    </div>
+    <div id="view" role="tabpanel" aria-live="polite"></div>
+    <noscript><p>The demo needs JavaScript turned on.</p></noscript>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p>SudoStudy is an independent study tool, not affiliated with, endorsed by, or sponsored by CompTIA. CompTIA and Security+ are trademarks of CompTIA, Inc. Objective numbers follow a provisional SY0-801 mapping. All study content is original.</p>
+      <p>Content draws on public NIST publications and MITRE ATT&amp;CK®. ATT&amp;CK® is a registered trademark of The MITRE Corporation; ATT&amp;CK content is © The MITRE Corporation and used under its terms of use.</p>
+      <p>© 2026 SudoStudy. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>
