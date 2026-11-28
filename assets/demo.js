@@ -1,8 +1,8 @@
 // SudoStudy demo: four small tools in one page. Plain DOM, no framework, no network.
 // Text is always set with textContent, never innerHTML.
-import { demoModule, demoQuestions, demoCards } from "./content.js";
-import { newWorld, run, complete, fileState } from "./shell.js";
-import { labSteps, labCommands, cheatSheet } from "./lab-guide.js";
+import { demoModule, demoQuestions, demoCards } from "./content.js?v=2";
+import { newWorld, run, complete, fileState } from "./shell.js?v=2";
+import { labSteps, labCommands, cheatSheet } from "./lab-guide.js?v=2";
 
 const view = document.getElementById("view");
 
