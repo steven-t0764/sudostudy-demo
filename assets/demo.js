@@ -2,6 +2,7 @@
 // Text is always set with textContent, never innerHTML.
 import { demoModule, demoQuestions, demoCards } from "./content.js";
 import { newWorld, run, complete, fileState } from "./shell.js";
+import { labSteps, labCommands, cheatSheet } from "./lab-guide.js";
 
 const view = document.getElementById("view");
 
@@ -201,25 +202,46 @@ function renderLab() {
     else octalFb.textContent = "Not quite. Add r=4, w=2, x=1 for each of owner, group, others.";
   };
 
+  // "Try it" puts a command into the terminal so the learner can read it before pressing Enter.
+  let tryIt = () => {};
+  const cmdLine = (c) => h("div", { class: "cmd-line" }, h("code", {}, c),
+    h("button", { class: "btn sm ghost", type: "button", onclick: () => tryIt(c), "aria-label": `Put ${c} in the terminal` }, "Try it"));
+
+  const steps = h("ol", { class: "lab-steps" }, ...labSteps.map((st) => h("li", {},
+    h("strong", {}, st.title),
+    cmdLine(st.cmd), st.cmd2 ? cmdLine(st.cmd2) : null,
+    h("p", {}, h("span", { class: "lbl" }, "Read it: "), st.read),
+    h("p", {}, h("span", { class: "lbl" }, "Why: "), st.why))));
+
+  const commands = h("details", { class: "cmds" },
+    h("summary", {}, `Commands in this lab (${labCommands.length})`),
+    h("dl", {}, ...labCommands.flatMap((c) => [
+      h("dt", {}, h("code", {}, c.syntax)),
+      h("dd", {}, c.what, h("br"), h("span", { class: "lbl" }, "Example: "), h("code", {}, c.ex)),
+    ])));
+
   const brief = h("div", { class: "brief card" },
     h("div", { class: "step-meta" }, "Guided lab · about 8 min · Security+ access control"),
-    h("h2", {}, "Fix file permissions"),
-    h("p", {}, "You're logged in to a practice server as learner, with sudo. The weekly report at /srv/reports/weekly.txt is owned by root, group root, mode 600, so only root can read it."),
-    h("p", {}, "The report service account must read it. guest must not. Nobody but root should be able to edit it."),
+    h("div", { class: "brief-head" }, h("h2", {}, "Fix file permissions"),
+      h("button", { class: "btn sm", type: "button", onclick: openCheatSheet }, "Linux cheat sheet")),
+    h("p", {}, "You're learner on a practice server, with sudo. The report service account needs to read /srv/reports/weekly.txt, but right now only root can. guest must stay out, and only root may edit it."),
+    h("p", { class: "sources" }, "Paths start with / (/srv/reports). Without the slash, the shell looks inside your current folder instead."),
+    commands,
+    steps,
+    h("h3", { class: "sub-h" }, "Checks"),
     list,
-    h("details", { class: "hint" }, h("summary", {}, "Hint 1: look first"), h("p", {}, "Run ls -l /srv/reports, then id report. Try sudo -u report cat /srv/reports/weekly.txt.")),
-    h("details", { class: "hint" }, h("summary", {}, "Hint 2: which class?"), h("p", {}, "report is in the reports group. Giving the group read access helps report without helping guest. Making the file world-readable (644) would let guest in too.")),
-    h("details", { class: "hint" }, h("summary", {}, "Hint 3: the commands"), h("p", {}, "sudo chgrp reports /srv/reports/weekly.txt, then sudo chmod 640 /srv/reports/weekly.txt. Then test as report and as guest.")),
-    h("p", { style: "margin:14px 0 6px;font-weight:600" }, "Quick check: what octal mode is -rw-r----- ?"),
+    h("p", { class: "quick-q" }, "Quick check: what octal mode is -rw-r----- ?"),
     h("div", {}, octalInput, " ", h("button", { class: "btn sm", onclick: checkOctal }, "Check"), octalFb),
     doneNote,
-    h("p", { class: "sources" }, "Sources: ", h("a", { href: "https://csrc.nist.gov/pubs/sp/800/123/final", target: "_blank", rel: "noopener noreferrer" }, "NIST SP 800-123, Guide to General Server Security"), " · chmod(1) manual page"));
+    h("p", { class: "sources" }, "Sources: ", h("a", { href: "https://csrc.nist.gov/pubs/sp/800/123/final", target: "_blank", rel: "noopener noreferrer" }, "NIST SP 800-123, Guide to General Server Security"), " · ",
+      h("a", { href: "https://man7.org/linux/man-pages/man1/chmod.1.html", target: "_blank", rel: "noopener noreferrer" }, "chmod(1) manual page")));
   octalInput.addEventListener("keydown", (e) => { if (e.key === "Enter") checkOctal(); });
 
   // Terminal
   const out = h("div", { class: "out", "aria-live": "polite" });
   const input = h("input", { type: "text", "aria-label": "Terminal input", autocomplete: "off", autocapitalize: "off", spellcheck: "false" });
   const ps = h("span", { class: "ps" });
+  tryIt = (c) => { input.value = c; input.focus(); input.setSelectionRange(c.length, c.length); };
   const drawPs = () => { ps.textContent = `learner@lab:${world.cwd.replace(/^\/home\/learner/, "~")}$`; };
   const print = (text, cls) => { termLog.push({ text, cls }); out.append(h("div", { class: cls || "" }, text)); out.scrollTop = out.scrollHeight; };
   const replay = () => { out.replaceChildren(...termLog.map((l) => h("div", { class: l.cls || "" }, l.text))); out.scrollTop = out.scrollHeight; };
@@ -256,6 +278,36 @@ function renderLab() {
   mount(h("div", { class: "lab" }, brief, h("div", {}, term, h("p", { class: "sources" }, "Tab completes, Up/Down walk history, Shift+Tab moves focus out. Users and files are made up."))));
   if (termLog.length) replay(); else boot();
   drawPs(); drawList();
+}
+
+// ---------------------------------------------------------------- Linux cheat sheet
+let cheatDialog = null;
+function openCheatSheet() {
+  if (!cheatDialog) {
+    const search = h("input", { type: "text", placeholder: "Filter, e.g. chmod or logs", "aria-label": "Filter commands" });
+    const body = h("div", { class: "cheat-body" });
+    const draw = () => {
+      const q = search.value.trim().toLowerCase();
+      body.replaceChildren(...cheatSheet.map((g) => {
+        const items = g.items.filter((i) => !q || (i.cmd + " " + i.what + " " + g.group).toLowerCase().includes(q));
+        if (!items.length) return null;
+        return h("section", {}, h("h3", {}, g.group), h("dl", {}, ...items.flatMap((i) => [
+          h("dt", {}, h("code", {}, i.cmd), i.demo ? h("span", { class: "demo-tag", title: "Works in this demo's terminal" }, "demo") : null),
+          h("dd", {}, i.what)])));
+      }).filter(Boolean));
+      if (!body.children.length) body.append(h("p", { class: "sources" }, "No match."));
+    };
+    search.addEventListener("input", draw);
+    cheatDialog = h("dialog", { class: "cheat", "aria-labelledby": "cheat-title" },
+      h("div", { class: "cheat-head" }, h("h2", { id: "cheat-title" }, "Common Linux commands"),
+        h("button", { class: "icon-btn", type: "button", "aria-label": "Close", onclick: () => cheatDialog.close() }, "✕")),
+      h("p", { class: "sources" }, "Tagged demo = works in this demo's terminal. Add --help to any command, or read its man page, for every option."),
+      search, body);
+    cheatDialog.addEventListener("click", (e) => { if (e.target === cheatDialog) cheatDialog.close(); }); // click the backdrop to close
+    document.body.append(cheatDialog);
+    draw();
+  }
+  cheatDialog.showModal();
 }
 
 // ---------------------------------------------------------------- Tabs

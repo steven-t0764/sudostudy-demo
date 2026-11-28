@@ -161,7 +161,8 @@ footer.foot p { margin: 0 0 8px; max-width: 80ch; }
 @media (prefers-reduced-motion: reduce) { .flash-inner.flipped { transform: none; } .flash-inner.flipped .front { visibility: hidden; } .flash-face.back { transform: none; visibility: hidden; } .flash-inner.flipped .back { visibility: visible; } }
 
 .lab { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); align-items: start; }
-@media (max-width: 860px) { .lab { grid-template-columns: 1fr; } }
+@media (max-width: 860px) { .lab { grid-template-columns: minmax(0, 1fr); } }
+.lab > * { min-width: 0; }
 .lab .brief h2 { margin: 0 0 8px; font-size: 1.25rem; }
 .checklist { list-style: none; padding: 0; margin: 12px 0; display: grid; gap: 6px; }
 .checklist li { display: flex; gap: 10px; align-items: flex-start; color: var(--ink-2); }
@@ -188,3 +189,33 @@ details.hint summary { cursor: pointer; color: var(--action); }
 .cta-strip { margin-top: 28px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; display: flex; gap: 14px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
 .cta-strip p { margin: 0; color: var(--ink-2); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Lab guide: steps, command list, cheat sheet */
+.brief-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+.brief-head h2 { margin: 0; }
+.lab-steps { padding-left: 22px; margin: 14px 0; display: grid; gap: 14px; }
+.lab-steps li::marker { color: var(--action); font-weight: 700; }
+.lab-steps p { margin: 4px 0 0; color: var(--ink-2); font-size: .94rem; }
+.lbl { font-weight: 650; color: var(--ink); }
+.cmd-line { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+.cmd-line code { flex: 1; min-width: 0; background: var(--term-bg); color: var(--term-ink); padding: 6px 10px; border-radius: 8px; overflow-x: auto; white-space: nowrap; }
+.btn.ghost { background: transparent; padding: 4px 10px; font-size: .82rem; flex: none; }
+details.cmds { border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; margin: 14px 0; background: var(--page); }
+details.cmds summary { cursor: pointer; font-weight: 650; }
+details.cmds dl, dialog.cheat dl { margin: 10px 0 0; }
+details.cmds dt, dialog.cheat dt { margin-top: 10px; }
+details.cmds dt code { color: var(--action); font-weight: 600; }
+details.cmds dd, dialog.cheat dd { margin: 2px 0 0; color: var(--ink-2); font-size: .92rem; }
+.sub-h { margin: 16px 0 0; font-size: 1rem; }
+.quick-q { margin: 14px 0 6px; font-weight: 600; }
+dialog.cheat { width: min(720px, calc(100vw - 32px)); max-height: min(80vh, 760px); border: 1px solid var(--line-strong); border-radius: 14px; background: var(--card); color: var(--ink); padding: 18px 20px; box-shadow: var(--lift); }
+dialog.cheat::backdrop { background: rgb(0 0 0 / 45%); }
+.cheat-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.cheat-head h2 { margin: 0; font-size: 1.25rem; }
+dialog.cheat input { width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--page); margin: 4px 0 6px; }
+.cheat-body { display: grid; gap: 4px 24px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.cheat-body h3 { margin: 14px 0 0; font-size: .95rem; }
+dialog.cheat dt code { font-weight: 600; }
+.demo-tag { margin-left: 8px; font-family: var(--mono); font-size: .7rem; color: var(--success); border: 1px solid currentColor; border-radius: 99px; padding: 0 6px; vertical-align: middle; }
+.lab-steps > li { min-width: 0; }
+@media (min-width: 861px) { .lab > :last-child { position: sticky; top: 72px; } }

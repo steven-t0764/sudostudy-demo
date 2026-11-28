@@ -35,6 +35,7 @@ function can(file, user, bit) {
 function resolve(w, p) {
   if (!p) return w.cwd;
   if (p === "~") return "/home/learner";
+  if (p.startsWith("~/")) p = "/home/learner" + p.slice(1);
   let abs = p.startsWith("/") ? p : (w.cwd === "/" ? "" : w.cwd) + "/" + p;
   const parts = [];
   for (const seg of abs.split("/")) {
@@ -81,7 +82,16 @@ const HELP = `Commands in this demo lab:
   sudo chgrp GROUP FILE change group
   sudo chown U[:G] FILE change owner and/or group
   clear                 clear the screen
-Tab completes, Up/Down walk history.`;
+Tab completes, Up/Down walk history. More commands: the Linux cheat sheet button.`;
+
+/** If a relative path like srv/reports/x would exist from the root, explain the missing leading slash. */
+function slashHint(w, arg, say) {
+  if (!arg || arg.startsWith("/") || arg.startsWith("~") || arg.startsWith(".")) return;
+  const abs = resolve(w, "/" + arg);
+  if (w.files[abs] || w.dirs.includes(abs)) {
+    say(`hint: did you mean /${arg} ? A path starting with / begins at the top of the file system. Without it, the shell looks inside your current folder (${w.cwd}).`, "dim");
+  }
+}
 
 /** Runs one command line. Returns { out: [{text, cls}], clear? } and mutates the world. */
 export function run(w, line) {
@@ -112,7 +122,7 @@ export function run(w, line) {
     case "pwd": say(w.cwd); break;
     case "cd": {
       const p = resolve(w, rest[0] || "~");
-      if (w.dirs.includes(p)) w.cwd = p; else say(`cd: ${rest[0]}: No such file or directory`, "err");
+      if (w.dirs.includes(p)) w.cwd = p; else { say(`cd: ${rest[0]}: No such file or directory`, "err"); slashHint(w, rest[0], say); }
       break;
     }
     case "id": {
@@ -125,7 +135,7 @@ export function run(w, line) {
     case "ls": {
       const target = rest.filter((a) => !a.startsWith("-"))[0];
       const t = fileArg(target);
-      if (t.missing) { say(`ls: cannot access '${target}': No such file or directory`, "err"); break; }
+      if (t.missing) { say(`ls: cannot access '${target}': No such file or directory`, "err"); slashHint(w, target, say); break; }
       const long = rest.some((a) => /^-[a-z]*l/.test(a));
       if (t.dir) {
         const kids = Object.keys(w.files).filter((p) => p.slice(0, p.lastIndexOf("/")) === t.path);
@@ -138,16 +148,23 @@ export function run(w, line) {
     case "cat": {
       if (!rest[0]) { say("cat: missing file operand", "err"); break; }
       const t = fileArg(rest[0]);
-      if (t.missing) { say(`cat: ${rest[0]}: No such file or directory`, "err"); break; }
+      if (t.missing) { say(`cat: ${rest[0]}: No such file or directory`, "err"); slashHint(w, rest[0], say); break; }
       if (t.dir) { say(`cat: ${rest[0]}: Is a directory`, "err"); break; }
       if (can(t.f, user, 4)) { say(t.f.body); w.flags[`read:${user}:${t.path}`] = true; }
-      else { say(`cat: ${rest[0]}: Permission denied`, "err"); w.flags[`denied:${user}:${t.path}`] = true; }
+      else {
+        say(`cat: ${rest[0]}: Permission denied`, "err");
+        const cls = t.f.owner === user ? "owner" : USERS[user].groups.includes(t.f.group) ? "group" : "others";
+        const trip = modeString(t.f.mode).slice(cls === "owner" ? 1 : cls === "group" ? 4 : 7).slice(0, 3);
+        const who = cls === "owner" ? `${user} owns the file` : cls === "group" ? `${user} is not the owner but is in the group (${t.f.group})` : `${user} is not the owner (${t.f.owner}) and not in the group (${t.f.group})`;
+        say(`why: ${who}, so Linux uses the ${cls} bits: ${trip}. No r means no read.`, "dim");
+        w.flags[`denied:${user}:${t.path}`] = true;
+      }
       break;
     }
     case "chmod": case "chgrp": case "chown": {
       if (rest.length < 2) { say(`${cmd}: missing operand`, "err"); break; }
       const t = fileArg(rest[1]);
-      if (t.missing || t.dir) { say(`${cmd}: cannot access '${rest[1]}': ${t.dir ? "demo lab only changes files" : "No such file or directory"}`, "err"); break; }
+      if (t.missing || t.dir) { say(`${cmd}: cannot access '${rest[1]}': ${t.dir ? "demo lab only changes files" : "No such file or directory"}`, "err"); if (t.missing) slashHint(w, rest[1], say); break; }
       if (user !== "root" && t.f.owner !== user) { say(`${cmd}: changing ${cmd === "chmod" ? "permissions" : "ownership"} of '${rest[1]}': Operation not permitted`, "err"); if (!sudo) say("hint: the file belongs to root. Try sudo.", "dim"); break; }
       if (cmd === "chmod") {
         const m = parseMode(rest[0], t.f.mode);
