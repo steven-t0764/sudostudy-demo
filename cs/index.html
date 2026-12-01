@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SudoStudy for computer science: hands-on Python in the browser</title>
+  <meta name="description" content="Build it. Break it. Understand it. Hands-on Python and computer science labs for high school classrooms, coming soon. Get early access.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src https://docs.google.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SudoStudy">
+  <meta property="og:title" content="SudoStudy for computer science: hands-on Python in the browser">
+  <meta property="og:description" content="Hands-on Python and computer science labs for high school classrooms, coming soon. Get early access.">
+  <meta property="og:image" content="https://sudostudy.org/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="../assets/favicon.png?v=2" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=2">
+  <link rel="stylesheet" href="../assets/schools.css?v=7">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand" href="../" aria-label="SudoStudy home"><img class="brand-logo" src="../assets/logo-wordmark-640.png?v=2" alt="SudoStudy" width="177" height="44"></a>
+      <nav aria-label="Main">
+        <a class="hide-sm" href="#why">Why SudoStudy</a>
+        <a class="hide-sm" href="#course">The course</a>
+        <a class="hide-sm" href="#ready">What's ready</a>
+        <a class="hide-sm" href="#faq">FAQ</a>
+        <a class="hide-sm" href="../schools/">IT &amp; security</a>
+        <a class="btn primary" href="#join">Get early access</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero. The coding course is planned, so the copy says "we're building" and the editor is labeled as an example. -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">/ For high school computer science · Coming soon /</span>
+          <h1><span>Build it.</span> <span>Break it.</span> <span class="sudo">Understand it.</span></h1>
+          <p class="lead">We're building hands-on Python labs that run in the browser. Students write real code, run it and get instant feedback. Nothing to install.</p>
+          <form class="wl" data-waitlist novalidate>
+            <label class="hp" aria-hidden="true">Leave empty <input type="text" name="company" tabindex="-1" autocomplete="off"></label>
+            <input type="email" name="email" placeholder="you@school.org" aria-label="Email address" autocomplete="email" required>
+            <button class="btn primary" type="submit">Get early access</button>
+          </form>
+          <p class="wl-msg" role="status" aria-live="polite"></p>
+          <p class="priv">Join the waiting list. We'll email you when the course opens. No spam.</p>
+        </div>
+
+        <div class="stage" aria-hidden="true">
+          <div class="term stage-term code-win">
+            <div class="term-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span>average.py</span><span class="soon bar-tag">Example · planned</span></div>
+<pre><span class="k">def</span> <span class="f">average</span>(scores):
+    <span class="k">if not</span> scores:
+        <span class="k">return</span> <span class="n">0</span>
+    <span class="k">return</span> sum(scores) / len(scores)
+
+print(average([<span class="n">90</span>, <span class="n">82</span>, <span class="n">77</span>]))</pre>
+            <div class="checks">
+              <p class="out mono">&gt; 83.0</p>
+              <p class="ok mono">✓ returns the average</p>
+              <p class="ok mono">✓ handles an empty list</p>
+            </div>
+          </div>
+          <div class="float float-round">
+            <div class="fr-head"><span class="pill live">Live round</span><span class="soon">Planned</span><span class="mono timer" data-timer>0:14</span></div>
+            <p class="fr-q">What does <code>len("sudo")</code> return?</p>
+            <div class="fr-ans">
+              <span>A · 3</span><span class="is-right">B · 4</span><span>C · 5</span><span>D · error</span>
+            </div>
+            <div class="bar"><i data-answered></i></div>
+            <p class="fr-meta mono"><span data-answered-n>19</span>/28 answered</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="marq" aria-hidden="true">
+      <div class="marq-track">
+        <!-- Two identical groups; the track slides by exactly one group, so the loop has no seam. -->
+        <div class="marq-group"><span>print("hello, world")</span><span>break it on purpose</span><span>fix the bug</span><span>nothing to install</span><span>instant feedback</span><span>sudo make me a coder</span><span>print("hello, world")</span><span>break it on purpose</span><span>fix the bug</span><span>nothing to install</span><span>instant feedback</span><span>sudo make me a coder</span></div>
+        <div class="marq-group"><span>print("hello, world")</span><span>break it on purpose</span><span>fix the bug</span><span>nothing to install</span><span>instant feedback</span><span>sudo make me a coder</span><span>print("hello, world")</span><span>break it on purpose</span><span>fix the bug</span><span>nothing to install</span><span>instant feedback</span><span>sudo make me a coder</span></div>
+      </div>
+    </div>
+
+    <!-- Why: CS teachers' problems, each answered in one line. -->
+    <section class="sec wrap" id="why">
+      <div class="head rv">
+        <span class="eyebrow">/ Why CS teachers want it / <i class="soon">Planned</i></span>
+        <h2>Real coding, <em>without the setup</em></h2>
+      </div>
+      <div class="pains">
+        <div class="pain rv"><p class="prob">Installing Python on school laptops</p><h3>Runs in the browser</h3><p>Students open a lab and start coding. No installs and no IT ticket.</p></div>
+        <div class="pain rv"><p class="prob">Grading 30 programs by hand</p><h3>Checks run automatically</h3><p>Each lab tests the code as students run it and shows what passed.</p></div>
+        <div class="pain rv"><p class="prob">Copying code they don't understand</p><h3>Break it, then fix it</h3><p>Debugging labs hand students broken code and ask them to find out why.</p></div>
+        <div class="pain rv"><p class="prob">"When will I ever use this?"</p><h3>Code that does real work</h3><p>Projects automate IT chores and read real-looking data, not just toy examples.</p></div>
+      </div>
+    </section>
+
+    <!-- The course: a short outline so teachers can picture a semester. Planned, and labeled as such. -->
+    <section class="sec band" id="course">
+      <div class="wrap">
+        <div class="head rv">
+          <span class="eyebrow">/ The course / <i class="soon">Planned</i></span>
+          <h2>Python, <em>from zero</em></h2>
+          <p class="sub">A beginner course with a short lesson, a hands-on lab and flashcards in every unit. Our draft outline:</p>
+        </div>
+        <div class="units">
+          <div class="unit rv"><span class="u mono">Unit 1</span><h3>First programs</h3><p>Printing, variables and input</p></div>
+          <div class="unit rv"><span class="u mono">Unit 2</span><h3>Decisions and loops</h3><p>if, while and for</p></div>
+          <div class="unit rv"><span class="u mono">Unit 3</span><h3>Functions</h3><p>Breaking problems into pieces</p></div>
+          <div class="unit rv"><span class="u mono">Unit 4</span><h3>Lists and dictionaries</h3><p>Working with collections of data</p></div>
+          <div class="unit rv"><span class="u mono">Unit 5</span><h3>Files and data</h3><p>Reading and cleaning real files</p></div>
+          <div class="unit rv"><span class="u mono">Unit 6</span><h3>Debugging</h3><p>Reading errors and fixing broken code</p></div>
+        </div>
+        <p class="next rv"><span class="mono">Projects:</span> automate an IT chore · scan a log file for problems · build a quiz game</p>
+      </div>
+    </section>
+
+    <!-- What's ready: be exact. Nothing in the coding course exists yet. -->
+    <section class="sec wrap" id="ready">
+      <div class="head rv">
+        <span class="eyebrow">/ What's ready /</span>
+        <h2>Exactly what you're <em>getting</em></h2>
+        <p class="sub">The Python course isn't built yet. Here's where SudoStudy stands today.</p>
+      </div>
+      <div class="status">
+        <div class="col rv col-now">
+          <span class="now">Free · try it now</span>
+          <h3>The demo</h3>
+          <ul>
+            <li>One hands-on Linux command-line lab</li>
+            <li>A short lesson, practice questions and flashcards</li>
+          </ul>
+          <a class="btn ghost" href="../demo/">Open the demo</a>
+        </div>
+        <div class="col rv col-built">
+          <span class="built">Built · not open yet</span>
+          <h3>IT and security labs</h3>
+          <ul>
+            <li>Guided Linux and security labs</li>
+            <li>Flashcards, practice questions and daily challenges</li>
+          </ul>
+          <a class="btn ghost" href="../schools/">See IT &amp; security</a>
+        </div>
+        <div class="col rv">
+          <span class="soon">Planned</span>
+          <h3>Computer science</h3>
+          <ul>
+            <li>The Python course and coding labs</li>
+            <li>Automatic code checks</li>
+            <li>Class codes, a teacher view and live class games</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec band" id="faq">
+      <div class="wrap">
+        <div class="head center rv"><span class="eyebrow">/ Questions /</span><h2>Good to know</h2></div>
+        <div class="faq">
+          <details class="rv"><summary>Can my students learn Python on SudoStudy today?</summary><p>Not yet. The Python course is planned. Join the waiting list and we'll email you when it opens. You can try the free demo now, which has a Linux command-line lab.</p></details>
+          <details class="rv"><summary>Which language do you teach?</summary><p>Python first, because it's readable for beginners and widely used in IT and data work.</p></details>
+          <details class="rv"><summary>Do students need experience?</summary><p>No. The course is planned for beginners and starts from printing your first line.</p></details>
+          <details class="rv"><summary>When does it open, and what will it cost?</summary><p>There's no date or price yet. It will be a paid school license. People on the waiting list hear first.</p></details>
+          <details class="rv"><summary>What student data do you collect?</summary><p>The demo collects nothing and saves progress only in that browser. We use waiting-list emails only to announce launch.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="final" id="join">
+      <div class="wrap rv">
+        <img class="final-mark" src="../assets/apple-touch-icon.png?v=2" alt="" width="64" height="64">
+        <h2>Teach code they'll actually understand</h2>
+        <p class="sub final-sub">Get early access. We'll email you when the Python course opens.</p>
+        <form class="wl" data-waitlist novalidate>
+          <label class="hp" aria-hidden="true">Leave empty <input type="text" name="company" tabindex="-1" autocomplete="off"></label>
+          <input type="email" name="email" placeholder="you@school.org" aria-label="Email address" autocomplete="email" required>
+          <button class="btn primary" type="submit">Get early access</button>
+        </form>
+        <p class="wl-msg" role="status" aria-live="polite"></p>
+        <p class="priv">No spam, no selling or sharing. <a href="../demo/">Try the free demo</a> while you wait.</p>
+        <noscript><p class="priv">The form needs JavaScript turned on.</p></noscript>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <a class="foot-brand" href="../" aria-label="SudoStudy home"><img src="../assets/logo-wordmark-640.png?v=2" alt="SudoStudy" width="145" height="36" loading="lazy"></a>
+      <p>SudoStudy is an independent study tool. It is not affiliated with, endorsed by, or sponsored by CompTIA or the Python Software Foundation. CompTIA and Security+ are trademarks of CompTIA, Inc. "Python" is a registered trademark of the Python Software Foundation. All study content is original.</p>
+      <p>Content draws on public NIST publications and MITRE ATT&amp;CK®. ATT&amp;CK® is a registered trademark of The MITRE Corporation; ATT&amp;CK content is © The MITRE Corporation and used under its terms of use.</p>
+      <p>© 2026 SudoStudy. All rights reserved. · <a href="../">Home</a> · <a href="../schools/">IT &amp; security</a> · <a href="../demo/">Demo</a></p>
+    </div>
+  </footer>
+  <script src="../assets/waitlist-config.js"></script>
+  <script src="../assets/landing.js"></script>
+  <script src="../assets/schools.js"></script>
+</body>
+</html>
