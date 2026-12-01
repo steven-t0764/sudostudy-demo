@@ -219,3 +219,6 @@ dialog.cheat dt code { font-weight: 600; }
 .demo-tag { margin-left: 8px; font-family: var(--mono); font-size: .7rem; color: var(--success); border: 1px solid currentColor; border-radius: 99px; padding: 0 6px; vertical-align: middle; }
 .lab-steps > li { min-width: 0; }
 @media (min-width: 861px) { .lab > :last-child { position: sticky; top: 72px; } }
+
+/* Logo image in the top bar */
+.brand-logo { height: 44px; width: auto; border-radius: 8px; display: block; }
