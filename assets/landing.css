@@ -88,3 +88,4 @@ button,input { font:inherit; color:inherit; }
 .rv.in { opacity:1; transform:none; }
 @media (prefers-reduced-motion:reduce){ .rv{ opacity:1; transform:none; transition:none; } .marq-track,.cur{ animation:none; } html{ scroll-behavior:auto; } }
 .final-sub { margin:0 auto 26px; }
+.soon { font-style:normal; font-family:var(--mono); font-size:.68rem; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); border:1px solid var(--line2); border-radius:6px; padding:1px 6px; margin-left:6px; vertical-align:2px; font-weight:400; }
