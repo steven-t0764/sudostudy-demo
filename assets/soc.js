@@ -3,6 +3,7 @@ import { h, sourceList } from "./dom.js?v=3";
 import { alerts, reasons, lookups, guideSearches, evidence, wrapUp, socSources, search, fields } from "./soc-data.js?v=3";
 
 const hhmm = (iso) => iso.slice(11, 19);
+let refreshChecks = () => {}; // redraws the Guide checklist after a search, without rebuilding the page
 
 const state = { started: false, open: null, verdicts: {}, ran: [], lastQuery: "", tab: "Guide", finished: false, wrap: {}, lookup: "" };
 export function resetSoc() { Object.assign(state, { started: false, open: null, verdicts: {}, ran: [], lastQuery: "", tab: "Guide", finished: false, wrap: {}, lookup: "" }); }
@@ -65,6 +66,7 @@ function renderQueue(mount) {
     input.value = q;
     if (q.trim() && !state.ran.includes(q.trim())) state.ran.push(q.trim());
     drawResults(results, q);
+    refreshChecks();
   };
   input.addEventListener("keydown", (e) => { if (e.key === "Enter") runQuery(input.value); });
   const chips = ["auth", "helpdesk", "fileserver", "mail"].map((src) => h("button", { class: "chip", type: "button", onclick: () => runQuery(`source:${src}`) }, src));
@@ -84,6 +86,7 @@ function renderQueue(mount) {
   const body = h("div", { class: "ws-body" });
   const tabBar = h("div", { class: "seg", role: "tablist" }, ...tabs.map((name) =>
     h("button", { role: "tab", type: "button", "aria-selected": String(state.tab === name), onclick: () => { state.tab = name; renderSoc(mount); } }, name)));
+  refreshChecks = () => {};
   if (state.tab === "Guide") body.append(guideTab(runQuery));
   else if (state.tab === "Case") body.append(caseTab(mount));
   else body.append(lookupTab(mount));
@@ -112,9 +115,12 @@ function drawResults(box, q) {
 
 function guideTab(runQuery) {
   const done = (id) => state.ran.some((q) => evidence.find((e) => e.id === id).test(q));
+  const checks = h("ul", { class: "checklist" });
+  refreshChecks = () => checks.replaceChildren(...evidence.map((e) => h("li", { class: done(e.id) ? "done" : "" }, e.label)));
+  refreshChecks();
   return h("div", {},
     h("div", { class: "objective" }, h("strong", {}, "Objective: "), "Escalate the real incident, close the false alarm with its reason, and back each call with the searches that decide it."),
-    h("ul", { class: "checklist" }, ...evidence.map((e) => h("li", { class: done(e.id) ? "done" : "" }, e.label))),
+    checks,
     h("h3", { class: "sub-h" }, "Searches in this lab"),
     ...guideSearches.map((g) => h("div", { class: "guide-q" },
       h("button", { class: "code-btn", type: "button", onclick: () => runQuery(g.q), title: "Run this search" }, g.q),
