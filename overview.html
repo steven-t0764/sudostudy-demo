@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SudoStudy</title>
+  <meta name="description" content="SudoStudy is a hands-on cybersecurity study platform: Security+ modules, spaced-repetition flashcards, practice questions and guided terminal labs.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css?v=2">
+  <script src="assets/theme.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="./"><span class="brand-mark">$_</span>SudoStudy</a>
+      <nav>
+        <a class="hide-sm" href="#features">Features</a>
+        <a class="hide-sm" href="#screens">Screens</a>
+        <a class="hide-sm" href="#roadmap">Roadmap</a>
+        <a href="demo/">Try the demo</a>
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch light or dark theme"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/><path d="M12 3a9 9 0 0 1 0 18" fill="currentColor"/></svg></button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <span class="eyebrow">In development · Security+ first</span>
+      <h1>Study cybersecurity by <span>doing it</span>.</h1>
+      <p class="lead">SudoStudy is a study platform for cybersecurity certifications. Short lessons, spaced-repetition flashcards and practice questions sit next to guided labs in a simulated Linux terminal, so you practice the skill, not just the definition.</p>
+      <div class="ctas">
+        <a class="btn primary" href="demo/">Try the free demo →</a>
+        <a class="btn" href="#features">See what's inside</a>
+      </div>
+      <div class="term-hero" aria-label="Example lab terminal session"><span class="dim"># Fix file permissions lab</span>
+<span class="ok">learner@lab</span>:~$ sudo -u report cat /srv/reports/weekly.txt
+<span class="red">cat: /srv/reports/weekly.txt: Permission denied</span>
+<span class="ok">learner@lab</span>:~$ sudo chgrp reports /srv/reports/weekly.txt && sudo chmod 640 /srv/reports/weekly.txt
+<span class="ok">learner@lab</span>:~$ ls -l /srv/reports/weekly.txt
+-rw-r----- 1 root reports 412 Nov 27 09:14 /srv/reports/weekly.txt
+<span class="dim">✓ Least privilege: report can read it, guest still can't.</span></div>
+    </section>
+
+    <section class="block" id="features">
+      <div class="wrap">
+        <h2>What's inside</h2>
+        <p class="sub">Everything runs in the browser. The full app covers the whole Security+ outline; the demo gives you a small slice of each tool.</p>
+        <div class="grid">
+          <div class="card"><div class="ico">01</div><h3>Security+ modules</h3><p>A module for every exam domain: short lessons with real-world examples, then activities that check you understood them.</p></div>
+          <div class="card"><div class="ico">02</div><h3>Spaced-repetition flashcards</h3><p>Cards are scheduled with FSRS, a modern spaced-repetition algorithm, so you review each card right before you'd forget it.</p></div>
+          <div class="card"><div class="ico">03</div><h3>Adaptive practice</h3><p>Quick practice picks questions from what you've missed and haven't seen. Every answer explains why each option is right or wrong.</p></div>
+          <div class="card"><div class="ico">04</div><h3>Guided terminal labs</h3><p>A simulated Linux shell for SSH hardening, file permissions, service failures and log hunting, with checklists that tick off as you work.</p></div>
+          <div class="card"><div class="ico">05</div><h3>SIEM investigations</h3><p>Read alerts and logs in a mock SIEM console to trace brute force, privilege escalation and other incidents.</p></div>
+          <div class="card"><div class="ico">06</div><h3>Challenges and mock exams</h3><p>Short capture-the-flag style puzzles with a daily challenge and streak, plus timed mock exams with a readiness estimate.</p></div>
+          <div class="card"><div class="ico">07</div><h3>Career roadmaps</h3><p>Paths for Security Analyst, SOC Analyst and Cloud Security Engineer that link skills to the labs that practice them.</p></div>
+          <div class="card"><div class="ico">08</div><h3>Your data stays yours</h3><p>No tracking and no ads. Progress is saved in your browser, and you can download a backup anytime.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="screens">
+      <div class="wrap">
+        <h2>Screens from the full app</h2>
+        <p class="sub">Captured from the current development build. Things will keep changing.</p>
+        <div class="shots" id="shot-grid">
+          <figure><img src="screenshots/home.png" alt="Home page with the next study step and the study tools" loading="lazy" width="1440" height="900"><figcaption>Home: one “Up next” step and your study tools</figcaption></figure>
+          <figure><img src="screenshots/secplus-modules.png" alt="Security+ learning path listing modules by exam domain" loading="lazy" width="1440" height="900"><figcaption>Security+ modules, grouped by exam domain</figcaption></figure>
+          <figure><img src="screenshots/flashcards.png" alt="Flashcard deck picker with due and new counts" loading="lazy" width="1440" height="900"><figcaption>Flashcards scheduled with FSRS</figcaption></figure>
+          <figure><img src="screenshots/lab-ssh.png" alt="Guided SSH lab with task text and a simulated terminal" loading="lazy" width="1440" height="900"><figcaption>Guided lab with a simulated terminal</figcaption></figure>
+          <figure><img src="screenshots/siem-console.png" alt="Practice SIEM console with an alert queue" loading="lazy" width="1440" height="900"><figcaption>SIEM investigation in a practice console</figcaption></figure>
+          <figure><img src="screenshots/mock-exam.png" alt="Mock exam setup with full, short and per-domain options" loading="lazy" width="1440" height="900"><figcaption>Timed mock exams</figcaption></figure>
+          <figure><img src="screenshots/challenges.png" alt="Challenges page with the daily challenge and streak" loading="lazy" width="1440" height="900"><figcaption>Challenges, daily challenge and streak</figcaption></figure>
+          <figure><img src="screenshots/roadmaps.png" alt="Career roadmap shown as a vertical path of stages" loading="lazy" width="1440" height="900"><figcaption>Career roadmaps</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="roadmap">
+      <div class="wrap">
+        <h2>Roadmap</h2>
+        <p class="sub">Where SudoStudy is headed. Plans can change.</p>
+        <ol class="roadmap">
+          <li><span class="tag done">Done</span><div><strong>Study core</strong><span class="d">Flashcards with FSRS scheduling, adaptive practice, review of mistakes, notes and a learner dashboard.</span></div></li>
+          <li><span class="tag done">Done</span><div><strong>Hands-on labs</strong><span class="d">Guided Linux labs, a terminal sandbox, SIEM investigations, challenges with daily streaks, career roadmaps.</span></div></li>
+          <li><span class="tag now">Now</span><div><strong>Polish Security+</strong><span class="d">Review every module and lab, grow the question bank and performance-based questions, and tune the readiness estimate.</span></div></li>
+          <li><span class="tag">Next</span><div><strong>Accounts and sync</strong><span class="d">Sign in to keep progress across devices.</span></div></li>
+          <li><span class="tag">Later</span><div><strong>More certifications</strong><span class="d">Study paths beyond Security+, built the same hands-on way.</span></div></li>
+        </ol>
+        <div class="cta-strip">
+          <p>Want to see it in action? The demo has one module, a few questions, six flashcards and one lab.</p>
+          <a class="btn primary" href="demo/">Open the demo →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p>SudoStudy is an independent study tool. It is not affiliated with, endorsed by, or sponsored by CompTIA. CompTIA and Security+ are trademarks of CompTIA, Inc. All study content is original.</p>
+      <p>Content draws on public NIST publications and MITRE ATT&amp;CK®. ATT&amp;CK® is a registered trademark of The MITRE Corporation; ATT&amp;CK content is © The MITRE Corporation and used under its terms of use.</p>
+      <p>© 2026 SudoStudy. All rights reserved. This repository is a public showcase; the full application is private.</p>
+    </div>
+  </footer>
+</body>
+</html>
