@@ -2,7 +2,7 @@
 
 # SudoStudy
 
-**Study cybersecurity by doing it.** SudoStudy is a study platform for cybersecurity certifications, starting with CompTIA Security+. Short lessons, spaced-repetition flashcards and practice questions sit next to guided labs in a simulated Linux terminal, so you practice the skill, not just the definition.
+**Study cybersecurity by doing it.** SudoStudy is a hands-on cybersecurity platform for schools and computer science classrooms, starting with a full CompTIA Security+ track. Short lessons, spaced-repetition flashcards and practice questions sit next to guided labs in a simulated Linux terminal, so you practice the skill, not just the definition.
 
 **[Try the live demo →](https://steven-t0764.github.io/sudostudy-demo/demo/)** · [Project page](https://steven-t0764.github.io/sudostudy-demo/)
 
@@ -49,8 +49,8 @@ Run it locally by serving the folder, for example `python3 -m http.server`, then
 - [x] Study core: FSRS flashcards, adaptive practice, review of mistakes, notes, learner dashboard
 - [x] Hands-on: guided Linux labs, terminal sandbox, SIEM investigations, challenges, career roadmaps, mock exams
 - [ ] **Now:** polish Security+ (review every module and lab, grow the question bank and performance-based questions)
-- [ ] Accounts and sync across devices
-- [ ] More certifications, built the same hands-on way
+- [ ] Classroom tools: accounts, class codes and a teacher view
+- [ ] More courses and certification tracks, built the same hands-on way
 
 ## Content and sources
 
