@@ -37,10 +37,13 @@
 
 The [demo](https://steven-t0764.github.io/sudostudy-demo/demo/) is plain HTML, CSS and JavaScript with no build step and no network calls. It includes:
 
-- **One module:** part of *Identity and access management* (SSO, MFA, access control models).
-- **Four practice questions** with explanations and sources.
-- **Six flashcards** with flip and retry.
-- **One lab:** *Fix file permissions*, in a small simulated shell (`ls -l`, `id`, `cat`, `sudo -u`, `chmod`, `chgrp`, `chown`).
+It is laid out like the full app:
+
+- **Learning path:** one sample module, *Identity and access management* (objective 4.5). Every check opens with a New topic intro and a "Learn this first" card, with the topic's lesson beside it. Check types: sorting, spot the issue, scenario, put in order and fill in.
+- **Terminal lab:** *Fix file permissions*, two guided tasks beside a simulated shell (`ls -l`, `id`, `cat`, `sudo -u`, `chmod`, `chgrp`, `chown`), with a "? Commands" panel (this lab's commands and a Linux cheat sheet).
+- **SOC lab:** *Password spray against the VPN*, a small Sudo SOC queue: alert queue, log search and a case workspace (guide, verdicts, lookups), then a scorecard and wrap-up questions.
+- **Flashcards:** six cards with flip and retry.
+- **For teachers:** what a class gets (planned features labeled Planned), a sample class period, and how each activity maps to objectives.
 
 Run it locally by serving the folder, for example `python3 -m http.server`, then open http://localhost:8000.
 
