@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SudoStudy for schools: hands-on IT and computer science labs</title>
+  <meta name="description" content="Build it. Break it. Understand it. Hands-on IT and computer science labs for high school classrooms. Try the free demo and join the waiting list.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src https://docs.google.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="dark">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SudoStudy">
+  <meta property="og:title" content="SudoStudy for schools: hands-on IT and computer science labs">
+  <meta property="og:description" content="Build it. Break it. Understand it. Hands-on IT and computer science labs for high school classrooms. Try the free demo and join the waiting list.">
+  <meta property="og:image" content="https://sudostudy.org/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/favicon.png?v=2" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png?v=2">
+  <link rel="stylesheet" href="../assets/schools.css?v=7">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav">
+    <div class="wrap">
+      <a class="brand" href="../" aria-label="SudoStudy home"><img class="brand-logo" src="../assets/logo-wordmark-640.png?v=2" alt="SudoStudy" width="177" height="44"></a>
+      <nav aria-label="Main">
+        <a class="hide-sm" href="#why">Why SudoStudy</a>
+        <a class="hide-sm" href="#ready">What's ready</a>
+        <a class="hide-sm" href="#schools">For schools</a>
+        <a class="hide-sm" href="#faq">FAQ</a>
+        <a class="hide-sm" href="../demo/">Demo</a>
+        <a class="btn primary" href="#join">Get early access</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero: what it is, who it's for, two actions. -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">/ For high school IT &amp; CS classrooms /</span>
+          <h1><span>Build it.</span> <span>Break it.</span> <span class="sudo">Understand it.</span></h1>
+          <p class="lead">Hands-on IT and computer science labs that run in the browser. No lab to build, nothing to install.</p>
+          <form class="wl" data-waitlist novalidate>
+            <label class="hp" aria-hidden="true">Leave empty <input type="text" name="company" tabindex="-1" autocomplete="off"></label>
+            <input type="email" name="email" placeholder="you@school.org" aria-label="Email address" autocomplete="email" required>
+            <button class="btn primary" type="submit">Get early access</button>
+          </form>
+          <p class="wl-msg" role="status" aria-live="polite"></p>
+          <p class="priv">Join the waiting list. We'll email you when it opens for schools. No spam.</p>
+          <p class="try"><a class="btn ghost" href="../demo/">Try the free demo</a><span>No sign-up needed.</span></p>
+        </div>
+
+        <div class="stage" aria-hidden="true">
+          <div class="term stage-term">
+            <div class="term-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span>lab: fix file permissions</span></div>
+<pre><span class="d"># Let "report" read it, keep guests out</span>
+<span class="g">student@lab</span>:~$ sudo chgrp reports weekly.txt
+<span class="g">student@lab</span>:~$ sudo chmod 640 weekly.txt
+<span class="g">student@lab</span>:~$ ls -l weekly.txt
+-rw-r----- 1 root reports 412 weekly.txt
+<span class="ok">✓ Task complete: least privilege</span>
+<span class="g">student@lab</span>:~$ <span class="cur"></span></pre>
+          </div>
+          <div class="float float-round">
+            <div class="fr-head"><span class="pill live">Live round</span><span class="soon">Planned</span><span class="mono timer" data-timer>0:14</span></div>
+            <p class="fr-q">Which port does SSH use by default?</p>
+            <div class="fr-ans">
+              <span>A · 21</span><span class="is-right">B · 22</span><span>C · 80</span><span>D · 443</span>
+            </div>
+            <div class="bar"><i data-answered></i></div>
+            <p class="fr-meta mono"><span data-answered-n>19</span>/28 answered</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="marq" aria-hidden="true">
+      <div class="marq-track">
+        <!-- Two identical groups; the track slides by exactly one group, so the loop has no seam. -->
+        <div class="marq-group"><span>break it on purpose</span><span>reset in one click</span><span>nothing to install</span><span>tasks check themselves</span><span>learn by doing</span><span>sudo make me a tech pro</span><span>break it on purpose</span><span>reset in one click</span><span>nothing to install</span><span>tasks check themselves</span><span>learn by doing</span><span>sudo make me a tech pro</span></div>
+        <div class="marq-group"><span>break it on purpose</span><span>reset in one click</span><span>nothing to install</span><span>tasks check themselves</span><span>learn by doing</span><span>sudo make me a tech pro</span><span>break it on purpose</span><span>reset in one click</span><span>nothing to install</span><span>tasks check themselves</span><span>learn by doing</span><span>sudo make me a tech pro</span></div>
+      </div>
+    </div>
+
+    <!-- Why: the teacher's problems, each answered in one line. -->
+    <section class="sec wrap" id="why">
+      <div class="head rv">
+        <span class="eyebrow">/ Why teachers want it /</span>
+        <h2>Hands-on IT, <em>without the IT headache</em></h2>
+      </div>
+      <div class="pains">
+        <div class="pain rv"><p class="prob">No safe place to practice</p><h3>A sandbox for every student</h3><p>Break it on purpose, reset it in one click. Nothing touches the school network.</p></div>
+        <div class="pain rv"><p class="prob">Locked-down school laptops</p><h3>Nothing to install</h3><p>Runs in a modern web browser. No downloads and no IT ticket.</p></div>
+        <div class="pain rv"><p class="prob">No time to build and grade labs</p><h3>Ready to teach</h3><p>Guided steps and hints, and tasks check themselves as students finish.</p></div>
+        <div class="pain rv"><p class="prob">Students tune out of reading</p><h3>Learning by doing</h3><p>Missions, daily challenges and flashcards that bring back what they forget.</p></div>
+      </div>
+      <div class="shots rv">
+        <figure><img src="../screenshots/lab-ssh.png" alt="A guided SSH lab: lesson steps on the left and a practice terminal on the right" loading="lazy" width="1440" height="900"><figcaption>In the app: a guided lab with a practice terminal.</figcaption></figure>
+        <figure><img src="../screenshots/siem-console.png" alt="A practice alert console with a queue of alerts and log search" loading="lazy" width="1440" height="900"><figcaption>In the app: the practice alert console.</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- What's ready: the one place that says exactly what exists, what's built but closed, and what's planned. -->
+    <section class="sec band" id="ready">
+      <div class="wrap">
+        <div class="head rv">
+          <span class="eyebrow">/ What's ready /</span>
+          <h2>Exactly what you're <em>getting</em></h2>
+          <p class="sub">SudoStudy is still being built. Here's where it stands.</p>
+        </div>
+        <div class="status">
+          <div class="col rv col-now">
+            <span class="now">Free · try it now</span>
+            <h3>The demo</h3>
+            <ul>
+              <li>A short lesson on access control</li>
+              <li>Practice questions and flashcards</li>
+              <li>One hands-on Linux lab</li>
+            </ul>
+            <a class="btn ghost" href="../demo/">Open the demo</a>
+          </div>
+          <div class="col rv col-built">
+            <span class="built">Built · not open yet</span>
+            <h3>The full app</h3>
+            <ul>
+              <li>Guided Linux and security labs</li>
+              <li>A practice alert console</li>
+              <li>Flashcards, practice questions and daily challenges</li>
+            </ul>
+          </div>
+          <div class="col rv">
+            <span class="soon">Planned</span>
+            <h3>For classrooms</h3>
+            <ul>
+              <li>Class codes and a teacher view</li>
+              <li>Live class games</li>
+              <li>Hardware, networking and coding courses</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live games: planned. Our own look (lettered answers, our colors), not another product's. -->
+    <section class="sec wrap" id="live">
+      <div class="split">
+        <div class="rv">
+          <span class="eyebrow">/ Live class games / <i class="soon">Planned</i></span>
+          <h2>Review day, <em>but loud</em></h2>
+          <p class="sub">Put a question on the projector and the whole room answers from their own device. Points for right and fast, a leaderboard between rounds, and a recap of what the class missed.</p>
+        </div>
+        <div class="screen rv" aria-label="Example of a planned live round on a projector screen">
+          <span class="example">Example · planned feature</span>
+          <div class="screen-top"><span class="mono">Q 4 of 10</span><span class="pill live">Live</span><span class="mono timer" data-timer>0:14</span></div>
+          <p class="screen-q">A student can reach websites by IP address but not by name. What's most likely broken?</p>
+          <div class="screen-ans">
+            <span><b>A</b>The Wi‑Fi password</span>
+            <span class="is-right"><b>B</b>DNS</span>
+            <span><b>C</b>The monitor cable</span>
+            <span><b>D</b>The keyboard driver</span>
+          </div>
+          <div class="board">
+            <p class="mono board-title">Leaderboard</p>
+            <ol>
+              <li><span>Team Packet</span><b class="mono">4,120</b></li>
+              <li><span>Team Root</span><b class="mono">3,980</b></li>
+              <li><span>Team Kernel</span><b class="mono">3,415</b></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- For schools: what an admin or tech director needs to say yes. No repeats of the "why" section. -->
+    <section class="sec band" id="schools">
+      <div class="wrap">
+        <div class="head rv">
+          <span class="eyebrow">/ For schools /</span>
+          <h2>Easy to say <em>yes</em> to</h2>
+        </div>
+        <div class="bento">
+          <div class="tile rv tile-wide">
+            <span class="tag">Teacher view <i class="soon">Planned</i></span>
+            <h3>See who's stuck, not just who's done</h3>
+            <p>The whole room at a glance, so you know where to spend your time.</p>
+            <div class="roster" aria-label="Example class roster">
+              <span class="example">Example</span>
+              <div class="row"><span>Avery M.</span><span class="track-mini">Networking · Lab 3</span><span class="chip done">Done</span></div>
+              <div class="row"><span>Jordan K.</span><span class="track-mini">Networking · Lab 3</span><span class="chip work">Working</span></div>
+              <div class="row"><span>Sam R.</span><span class="track-mini">Networking · Lab 3</span><span class="chip stuck">Stuck · 2 hints</span></div>
+            </div>
+          </div>
+          <div class="tile rv">
+            <span class="tag">Student privacy</span>
+            <h3>No ads. No selling data.</h3>
+            <p>The demo collects nothing. Classroom accounts are being designed around FERPA and COPPA.</p>
+          </div>
+          <div class="tile rv">
+            <span class="tag">Pricing</span>
+            <h3>Paid school licenses</h3>
+            <p>Pricing isn't set yet. The waiting list hears first, and the demo stays free.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec wrap" id="faq">
+      <div class="head center rv"><span class="eyebrow">/ Questions /</span><h2>Good to know</h2></div>
+      <div class="faq">
+        <details class="rv"><summary>Can I use it with my class today?</summary><p>Not yet. You can try the free demo now. Classroom features are still being built, and we'll email the waiting list when they're ready.</p></details>
+        <details class="rv"><summary>What's in the free demo?</summary><p>A short lesson on access control, four practice questions, six flashcards and one Linux lab. It's a sample of our first course, which covers CompTIA Security+ topics.</p></details>
+        <details class="rv"><summary>When does it open, and what will it cost?</summary><p>There's no date or price yet. It will be a paid school license. People on the waiting list hear first.</p></details>
+        <details class="rv"><summary>What student data do you collect?</summary><p>The demo collects nothing and saves progress only in that browser. We use waiting-list emails only to announce launch.</p></details>
+        <details class="rv"><summary>Is it affiliated with CompTIA?</summary><p>No. SudoStudy is independent, and all study content is original.</p></details>
+      </div>
+    </section>
+
+    <section class="final" id="join">
+      <div class="wrap rv">
+        <img class="final-mark" src="../assets/apple-touch-icon.png?v=2" alt="" width="64" height="64">
+        <h2>Bring it to your classroom</h2>
+        <p class="sub final-sub">Get early access. We'll email you when SudoStudy opens for schools.</p>
+        <form class="wl" data-waitlist novalidate>
+          <label class="hp" aria-hidden="true">Leave empty <input type="text" name="company" tabindex="-1" autocomplete="off"></label>
+          <input type="email" name="email" placeholder="you@school.org" aria-label="Email address" autocomplete="email" required>
+          <button class="btn primary" type="submit">Get early access</button>
+        </form>
+        <p class="wl-msg" role="status" aria-live="polite"></p>
+        <p class="priv">No spam, no selling or sharing. <a href="../demo/">Try the free demo</a> while you wait.</p>
+        <noscript><p class="priv">The form needs JavaScript turned on.</p></noscript>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <a class="foot-brand" href="../" aria-label="SudoStudy home"><img src="../assets/logo-wordmark-640.png?v=2" alt="SudoStudy" width="145" height="36" loading="lazy"></a>
+      <p>SudoStudy is an independent study tool. It is not affiliated with, endorsed by, or sponsored by CompTIA. CompTIA and Security+ are trademarks of CompTIA, Inc. All study content is original.</p>
+      <p>Content draws on public NIST publications and MITRE ATT&amp;CK®. ATT&amp;CK® is a registered trademark of The MITRE Corporation; ATT&amp;CK content is © The MITRE Corporation and used under its terms of use.</p>
+      <p>© 2026 SudoStudy. All rights reserved. · <a href="../">Home</a> · <a href="../demo/">Demo</a> · <a href="../overview.html">Overview</a></p>
+    </div>
+  </footer>
+  <script src="../assets/waitlist-config.js"></script>
+  <script src="../assets/landing.js"></script>
+  <script src="../assets/schools.js"></script>
+</body>
+</html>
