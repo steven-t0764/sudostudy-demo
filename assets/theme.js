@@ -6,7 +6,8 @@
   document.addEventListener("click", function (e) {
     var btn = e.target.closest && e.target.closest("[data-theme-toggle]");
     if (!btn) return;
-    var dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    // A page can set data-default-theme="light" to start light (like the app) instead of following the system.
+    var dark = root.dataset.theme ? root.dataset.theme === "dark" : root.dataset.defaultTheme ? root.dataset.defaultTheme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
     root.dataset.theme = dark ? "light" : "dark";
     try { localStorage.setItem(KEY, root.dataset.theme); } catch (e) {}
   });
