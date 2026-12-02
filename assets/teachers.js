@@ -1,5 +1,5 @@
 // "For teachers" page of the demo: what a class gets, a sample class period, and how the demo maps to objectives.
-// Anything not built yet is labeled Planned. Keep this in step with the waiting-list page's teacher section.
+// Anything not built yet is labeled Planned. Keep this in step with the waitlist page's teacher section.
 import { h } from "./dom.js?v=3";
 
 const READY = "In the demo", FULL = "In the full app", PLANNED = "Planned";
@@ -35,7 +35,7 @@ export function renderTeachers(mount, go) {
   mount(
     h("div", { class: "page-title" },
       h("h1", {}, "For teachers"),
-      h("p", {}, "What a class gets with SudoStudy, how one class period could use this demo, and how each activity maps to the Security+ objectives.")),
+      h("p", {}, "This demo shows our Linux and security labs, the next step after our Python course (in development with pilot schools). Below: what a class gets, how one class period could use the demo, and how each activity maps to the Security+ objectives.")),
 
     h("section", { class: "card" },
       h("h2", {}, "What a class gets"),
@@ -54,7 +54,7 @@ export function renderTeachers(mount, go) {
 
     h("section", { class: "card" },
       h("h2", {}, "How the demo maps to objectives"),
-      h("p", { class: "muted" }, "Objective numbers follow CompTIA Security+ SY0-801. Every activity names the objective it practices, so you can line it up with your syllabus."),
+      h("p", { class: "muted" }, "Objective numbers follow a provisional CompTIA Security+ SY0-801 mapping that CompTIA has not confirmed. Every activity names the objective it practices, so you can line it up with your syllabus."),
       h("div", { class: "table-scroll" }, h("table", { class: "plan-table" },
         h("thead", {}, h("tr", {}, h("th", {}, "Activity"), h("th", {}, "Objective"), h("th", {}, "Skill"), h("th", {}, "Evidence of learning"))),
         h("tbody", {}, ...mapping.map((row) => h("tr", {}, ...row.map((c, i) => h("td", {}, i === 0 ? h("strong", {}, c) : c)))))))),
@@ -73,5 +73,5 @@ export function renderTeachers(mount, go) {
           h("li", {}, "A computer with a current web browser."),
           h("li", {}, "No installs and no admin rights."),
           h("li", {}, "No prior Linux experience: every lab step says what to type and how to read the result.")),
-        h("div", { class: "actions" }, h("a", { class: "btn primary", href: "../#join" }, "Join the waiting list"), h("a", { class: "btn", href: "../overview.html" }, "See what's inside")))));
+        h("div", { class: "actions" }, h("a", { class: "btn primary", href: "../#join" }, "Join the waitlist"), h("a", { class: "btn", href: "../overview.html" }, "See what's inside")))));
 }

@@ -188,6 +188,7 @@ details.hint summary { cursor: pointer; color: var(--action); }
 .done-card h2 { margin: 0 0 8px; }
 .cta-strip { margin-top: 28px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; display: flex; gap: 14px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
 .cta-strip p { margin: 0; color: var(--ink-2); }
+.cta-strip .ctas { display: flex; gap: 10px; flex-wrap: wrap; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* Lab guide: steps, command list, cheat sheet */

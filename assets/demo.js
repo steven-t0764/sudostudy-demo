@@ -16,7 +16,7 @@ const pageTitle = (title, sub, back) => h("div", { class: "page-title" },
   h("h1", {}, title), sub ? h("p", {}, sub) : null);
 const ctaStrip = () => h("div", { class: "cta-strip" },
   h("p", {}, "That's the end of this sample. The full app has 16 Security+ modules plus A+ and Network+ courses, more labs and practice exams."),
-  h("a", { class: "btn primary", href: "../#join" }, "Join the waiting list"));
+  h("a", { class: "btn primary", href: "../#join" }, "Join the waitlist"));
 
 // ================================================================ Learning path
 const path = { step: -1, done: new Set() };
