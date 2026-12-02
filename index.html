@@ -3,148 +3,176 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SudoStudy: hands-on cybersecurity for the classroom</title>
-  <meta name="description" content="SudoStudy gives every student a safe sandbox to break, fix and defend: guided cybersecurity missions, flashcards and a teacher view. Join the waiting list.">
+  <title>SudoStudy: from their first line of Python to their first real project</title>
+  <meta name="description" content="A semester of browser-based Python labs for high school computer science. Nothing to install, checks that grade themselves, and a view of who's stuck. Join the waitlist.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src https://docs.google.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SudoStudy">
+  <meta property="og:title" content="SudoStudy: from their first line of Python to their first real project">
+  <meta property="og:description" content="Browser-based Python labs for high school computer science. Join the waitlist for our first pilot classrooms.">
+  <meta property="og:image" content="https://sudostudy.org/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="referrer" content="no-referrer">
   <meta name="color-scheme" content="dark">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/landing.css?v=2">
+  <link rel="icon" href="assets/favicon.png?v=2" type="image/png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
+  <link rel="stylesheet" href="assets/schools.css?v=7">
+  <link rel="stylesheet" href="assets/home-cs.css?v=11">
 </head>
-<body>
+<body class="pro">
+  <a class="skip" href="#main">Skip to content</a>
   <header class="nav">
     <div class="wrap">
-      <a class="brand" href="./"><span class="brand-mark">$_</span><span><b>sudo</b>Study</span></a>
-      <nav>
-        <a class="hide-sm" href="#labs">Labs</a>
-        <a class="hide-sm" href="#how">How it works</a>
-        <a class="hide-sm" href="#teachers">For teachers</a>
+      <a class="brand" href="./" aria-label="SudoStudy home"><img class="brand-logo" src="assets/logo-wordmark-640.png?v=2" alt="SudoStudy" width="177" height="44"></a>
+      <nav aria-label="Main">
+        <a class="hide-sm" href="#schools">For schools</a>
+        <a class="hide-sm" href="#students">For students</a>
         <a class="hide-sm" href="#faq">FAQ</a>
         <a class="hide-sm" href="demo/">Demo</a>
-        <a class="btn primary" href="#join">Join waiting list</a>
+        <a class="btn primary" href="#join">Join the waitlist</a>
       </nav>
     </div>
   </header>
 
-  <main>
-    <section class="hero wrap">
-      <span class="eyebrow">/ Built for classrooms · Coming soon /</span>
-      <h1>Hands-on hacking labs for the <span class="sudo">classroom</span>.</h1>
-      <p class="lead">Every student gets a safe sandbox to break, fix and defend. Guided missions, flashcards that bring back what they forget, and a teacher view that shows who is stuck. Nothing to install.</p>
-      <form class="wl" data-waitlist novalidate>
-        <label class="hp" aria-hidden="true">Leave empty <input type="text" name="company" tabindex="-1" autocomplete="off"></label>
-        <input type="email" name="email" placeholder="you@example.com" aria-label="Email address" autocomplete="email" required>
-        <button class="btn primary" type="submit">Join the waiting list</button>
-      </form>
-      <p class="wl-msg" role="status" aria-live="polite"></p>
-      <p class="priv">We use your email only to tell you when SudoStudy opens. No spam, no selling or sharing.</p>
-      <p class="alt">Teachers and students are both welcome on the list. Want a taste first? <a href="demo/">Try the free demo</a> or <a href="overview.html">see what's inside</a>.</p>
+  <main id="main">
+    <!-- Lead with the student's journey (first line of code to a real project), then the teacher payoff. -->
+    <section class="hero">
+      <div class="hero-photo" aria-hidden="true"></div>
+      <div class="hero-blur" aria-hidden="true"></div>
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="hero-copy hero-solo">
+          <span class="eyebrow">Computer science labs for Illinois high schools</span>
+          <h1 class="journey-h">From their first line of code <span class="accent">to their first real project.</span></h1>
+          <p class="lead">Hands-on Python labs that run in a web browser and grade themselves, so your school can offer computer science without new software, new hardware or hours of extra grading.</p>
+          <form class="wl" data-waitlist novalidate>
+            <label class="hp" aria-hidden="true">Leave empty <input type="text" name="company" tabindex="-1" autocomplete="off"></label>
+            <input type="email" name="email" placeholder="you@school.org" aria-label="Email address" autocomplete="email" required>
+            <button class="btn primary" type="submit">Join the waitlist</button>
+          </form>
+          <p class="wl-msg" role="status" aria-live="polite"></p>
+        </div>
+
+      </div>
     </section>
 
-    <div class="marq" aria-hidden="true">
-      <div class="marq-track">
-        <span>Break it, then reset it</span><span>Real Linux terminal</span><span>Hints that cost points</span><span>Flashcards that bring it back</span><span>Nothing to install</span><span>sudo make me a hacker</span>
-        <span>Break it, then reset it</span><span>Real Linux terminal</span><span>Hints that cost points</span><span>Flashcards that bring it back</span><span>Nothing to install</span><span>sudo make me a hacker</span>
+    <!-- For the decision-maker (principal, CTE director, CS coordinator): IT, staffing, results, data. -->
+    <section class="sec band" id="schools">
+      <div class="wrap">
+        <div class="head rv">
+          <span class="eyebrow">For your school</span>
+          <h2>Easy to launch. <span class="accent">Easy to run.</span></h2>
+          <p class="sub">Built for the people who run the program, not just the people who teach it.</p>
+        </div>
+        <div class="promises four">
+          <div class="promise rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M7 6.5h.01M10 6.5h.01"/></svg></span><h3>No IT project</h3><p>Runs in a web browser on the devices you already have. Nothing to install or maintain.</p></div>
+          <div class="promise rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg></span><h3>Ready for your teachers</h3><p>Lessons and labs that grade themselves, so class time goes to teaching, not troubleshooting.</p></div>
+          <div class="promise rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><h3>Progress you can see</h3><p>Student and class progress in one view, so you know how the program is doing.</p></div>
+          <div class="promise rv"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><h3>Student data protected</h3><p>We sign a student-data privacy agreement with your district before students get accounts.</p></div>
+        </div>
       </div>
-    </div>
+    </section>
 
-    <section class="sec wrap" id="how">
+    <!-- Students. Live game mock reuses the schools page markup and schools.js. -->
+    <section class="sec wrap" id="students">
       <div class="split">
         <div class="rv">
-          <span class="eyebrow">/ The student experience /</span>
-          <h2>A lab, <em>not a lecture</em></h2>
-          <p class="sub">Each mission drops students into a terminal with a goal and hints that cost points. They learn by doing it, then flashcards make sure it sticks. Missions are written in plain language, for beginners.</p>
-          <ol class="steps">
-            <li><span class="n">01</span><div><strong>Make a class <i class="soon">Planned</i></strong><span>Pick missions for the unit. Setup should fit in a planning period.</span></div></li>
-            <li><span class="n">02</span><div><strong>Share a class code <i class="soon">Planned</i></strong><span>Students join with a code and each gets a fresh, isolated lab.</span></div></li>
-            <li><span class="n">03</span><div><strong>Break things safely</strong><span>Mistakes stay in the sandbox, and one click resets it to clean.</span></div></li>
-          </ol>
+          <span class="eyebrow">For your students</span>
+          <h2>Skills that <span class="accent">lead somewhere.</span></h2>
+          <p class="sub">Students learn Python by building, breaking and fixing real projects, the same way the work is done on the job.</p>
+          <ul class="ticks">
+            <li>Build real projects, like a password checker and a log analyzer</li>
+            <li>Practice the debugging and data skills employers look for</li>
+            <li>See a path into IT, cybersecurity and software careers</li>
+            <li>Stay engaged with live review games on the projector</li>
+          </ul>
         </div>
-        <div class="term rv" aria-label="Example lab terminal session">
-          <div class="term-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span>mission: fix file permissions</span></div>
-<pre><span class="d"># Task: let the report user read the file, keep guests out</span>
-<span class="g">student@lab</span>:~$ sudo -u report cat /srv/reports/weekly.txt
-<span class="r">cat: /srv/reports/weekly.txt: Permission denied</span>
-<span class="g">student@lab</span>:~$ sudo chgrp reports /srv/reports/weekly.txt
-<span class="g">student@lab</span>:~$ sudo chmod 640 /srv/reports/weekly.txt
-<span class="g">student@lab</span>:~$ ls -l /srv/reports/weekly.txt
--rw-r----- 1 root reports 412 Nov 27 09:14 weekly.txt
-<span class="d">✓ Least privilege: report can read it, guest still can't.</span>
-<span class="g">student@lab</span>:~$ <span class="cur"></span></pre>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec wrap" id="labs">
-      <div class="center rv">
-        <span class="eyebrow">/ Missions /</span>
-        <h2>Real skills, <em>real terminals</em></h2>
-        <p class="sub">These labs already exist in the demo. More missions, such as spotting phishing, cracking weak passwords and reading network traffic, are planned.</p>
-      </div>
-      <div class="cards">
-        <div class="card rv"><span class="tag">Linux</span><h3>File permissions</h3><p>Fix who can read what, using least privilege.</p></div>
-        <div class="card rv"><span class="tag">Hardening</span><h3>Lock down SSH</h3><p>Turn a risky remote-login setup into a safe one.</p></div>
-        <div class="card rv"><span class="tag">Troubleshooting</span><h3>Fix a failing service</h3><p>Read the errors, find the cause and bring it back up.</p></div>
-        <div class="card rv"><span class="tag">Logs</span><h3>Log hunting</h3><p>Search logs to find out what happened and who did it.</p></div>
-        <div class="card rv"><span class="tag">Blue team</span><h3>SIEM investigations</h3><p>Work an alert queue in a practice console and trace an incident.</p></div>
-        <div class="card rv"><span class="tag">Daily</span><h3>Challenges and streaks</h3><p>Short capture-the-flag style puzzles with a daily challenge.</p></div>
-      </div>
-    </section>
-
-    <section class="sec wrap" id="teachers">
-      <div class="split">
-        <div class="rv">
-          <span class="eyebrow">/ For teachers /</span>
-          <h2>See who's <em>stuck</em>, not just who's done</h2>
-          <p class="sub">A teacher view is planned so you can see each student's progress at a glance and help the ones who are stuck, without grading by hand.</p>
-          <ol class="steps">
-            <li><span class="n">✓</span><div><strong>Checked for you</strong><span>Lab tasks tick off automatically as students complete them. This works in the demo today.</span></div></li>
-            <li><span class="n">✓</span><div><strong>Safe by design</strong><span>Labs run in a simulated terminal in the browser. Nothing connects to real systems or your school network.</span></div></li>
-            <li><span class="n">◷</span><div><strong>Progress for the whole room <i class="soon">Planned</i></strong><span>See who has finished, who is working and who needs a hint.</span></div></li>
-          </ol>
-        </div>
-        <div class="rv">
-          <div class="card"><span class="tag">Teacher view · planned</span><h3>Your class at a glance</h3><p>A simple list of students and missions showing done, working or stuck, so you know where to spend your time.</p></div>
+        <div class="screen rv" aria-label="Example of a live review round on a projector screen">
+          <div class="screen-top"><span class="mono">Question 4 of 10</span><span class="pill live">Live</span><span class="mono timer" data-timer>0:14</span></div>
+          <p class="screen-q">What does <span class="mono">len("sudo")</span> return?</p>
+          <div class="screen-ans">
+            <span><b>A</b>3</span>
+            <span class="is-right"><b>B</b>4</span>
+            <span><b>C</b>5</span>
+            <span><b>D</b>An error</span>
+          </div>
+          <div class="board">
+            <p class="mono board-title">Leaderboard</p>
+            <ol>
+              <li><span>Team Loop</span><b class="mono">4,120</b></li>
+              <li><span>Team Syntax</span><b class="mono">3,980</b></li>
+              <li><span>Team Null</span><b class="mono">3,415</b></li>
+            </ol>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="sec wrap" id="faq">
-      <div class="center rv"><span class="eyebrow">/ Questions /</span><h2>Good to know</h2></div>
-      <div class="faq">
-        <details class="rv"><summary>What do students need?</summary><p>A computer with a web browser. Nothing to install, and the labs run in a simulated terminal.</p></details>
-        <details class="rv"><summary>Is it safe to teach hacking?</summary><p>Yes. Everything happens inside a simulated environment in the browser, and nothing connects to real systems. The labs focus on understanding and defending systems.</p></details>
-        <details class="rv"><summary>What student data do you collect?</summary><p>Classroom accounts aren't built yet. Today's demo collects nothing and saves progress only in the browser on that device. We use waiting-list emails only to announce launch.</p></details>
-        <details class="rv"><summary>When does SudoStudy open?</summary><p>We're still building. Join the waiting list and we'll email you when it opens. There is no date yet.</p></details>
-        <details class="rv"><summary>What will it cost?</summary><p>Not decided yet. The demo is free to try now.</p></details>
-        <details class="rv"><summary>Is it affiliated with CompTIA?</summary><p>No. SudoStudy is an independent study tool, and all of its study content is original.</p></details>
+    <section class="sec band" id="faq">
+      <div class="wrap faq-grid">
+        <div class="head rv">
+          <span class="eyebrow">FAQ</span>
+          <h2>Common questions</h2>
+          <p class="sub">Anything else? Join the waitlist and reply to our first email.</p>
+        </div>
+        <div class="faq">
+          <details class="rv"><summary>How fast can our school get started?</summary><p>Faster than most programs. It runs in a regular browser tab, so there's nothing to install or maintain. The free demo works today, and pilot schools get the Python course first.</p></details>
+          <details class="rv"><summary>How does SudoStudy keep students engaged?</summary><p>Students write and run real code from the first lesson, build projects like a password checker and a log analyzer, and finish with live review games on the projector.</p></details>
+          <details class="rv"><summary>How does it save our teachers time?</summary><p>Labs are built to check themselves, and every lesson comes with an answer key, so class time goes to helping students instead of grading and troubleshooting.</p></details>
+          <details class="rv"><summary>Can teachers who are new to Python teach it?</summary><p>Yes, that's who it's built for. Lessons, labs and answer keys give a first-time teacher everything needed to run a confident class.</p></details>
+          <details class="rv"><summary>Where can students go after Python?</summary><p>Into IT, cybersecurity and software. Students who want more can move straight into our hands-on Linux and security labs, which you can try in the free demo today.</p></details>
+          <details class="rv"><summary>Will it run on the devices we already have?</summary><p>That's the design goal: a regular browser tab with nothing to install. We'll confirm Chromebook support with our pilot schools before launch.</p></details>
+          <details class="rv"><summary>How does it prepare students for AP CSP?</summary><p>It builds the Python foundation students need before AP. The redesigned AP CSP course starts in 2027–28, and we plan to map our labs to it once College Board publishes the full course description.</p></details>
+          <details class="rv"><summary>How is student data protected?</summary><p>Privacy comes first. The demo collects nothing, and we'll sign a student-data privacy agreement with your school or district before any student gets an account.</p></details>
+          <details class="rv"><summary>How do we join the pilot?</summary><p>Join the waitlist. Pilot schools get early access and help shape the course, and pricing, an annual school license, will be shared with the waitlist first.</p></details>
+        </div>
       </div>
     </section>
 
-    <section class="final" id="join">
-      <div class="wrap rv">
-        <h2>Be first in line</h2>
-        <p class="sub final-sub">Join the waiting list for early access.</p>
-        <form class="wl" data-waitlist novalidate>
-        <label class="hp" aria-hidden="true">Leave empty <input type="text" name="company" tabindex="-1" autocomplete="off"></label>
-        <input type="email" name="email" placeholder="you@example.com" aria-label="Email address" autocomplete="email" required>
-        <button class="btn primary" type="submit">Join the waiting list</button>
-      </form>
-        <p class="wl-msg" role="status" aria-live="polite"></p>
-        <p class="priv">We use your email only to tell you when SudoStudy opens. No spam, no selling or sharing.</p>
-        <noscript><p class="priv">The waiting-list form needs JavaScript turned on.</p></noscript>
+    <section class="cta" id="join">
+      <div class="wrap">
+        <div class="cta-box rv">
+          <div>
+            <span class="eyebrow">Build it. Break it. Understand it.</span>
+            <h2>Bring SudoStudy to your school</h2>
+            <p class="sub">Join the waitlist to hear about pilot spots and launch. No spam, and we never share your email.</p>
+          </div>
+          <div>
+            <form class="wl" data-waitlist novalidate>
+              <label class="hp" aria-hidden="true">Leave empty <input type="text" name="company" tabindex="-1" autocomplete="off"></label>
+              <input type="email" name="email" placeholder="you@school.org" aria-label="Email address" autocomplete="email" required>
+              <button class="btn primary" type="submit">Join the waitlist</button>
+            </form>
+            <p class="wl-msg" role="status" aria-live="polite"></p>
+            <noscript><p class="priv">The form needs JavaScript turned on.</p></noscript>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="foot">
     <div class="wrap">
-      <p>SudoStudy is an independent study tool. It is not affiliated with, endorsed by, or sponsored by CompTIA. CompTIA and Security+ are trademarks of CompTIA, Inc. All study content is original.</p>
-      <p>Content draws on public NIST publications and MITRE ATT&amp;CK®. ATT&amp;CK® is a registered trademark of The MITRE Corporation; ATT&amp;CK content is © The MITRE Corporation and used under its terms of use.</p>
-      <p>© 2026 SudoStudy. All rights reserved. · <a href="demo/">Demo</a> · <a href="overview.html">Overview</a></p>
+      <div class="foot-top">
+        <div>
+          <a class="foot-brand" href="./" aria-label="SudoStudy home"><img src="assets/logo-wordmark-640.png?v=2" alt="SudoStudy" width="145" height="36" loading="lazy"></a>
+          <p class="about">SudoStudy builds hands-on computer science and cybersecurity labs for high school classrooms. Students learn by building, breaking and fixing things in the browser.</p>
+        </div>
+        <nav class="foot-links" aria-label="Footer">
+          <a href="#schools">For schools</a>
+          <a href="#students">For students</a>
+          <a href="#faq">FAQ</a>
+          <a href="demo/">Free demo</a>
+        </nav>
+      </div>
+      <div class="legal">
+        <p>SudoStudy is independent and is not affiliated with College Board, CompTIA, the Python Software Foundation or MITRE. AP is a registered trademark of College Board. CompTIA and Security+ are trademarks of CompTIA, Inc. Python is a registered trademark of the Python Software Foundation. Some content draws on public NIST publications and MITRE ATT&amp;CK®; ATT&amp;CK® is a registered trademark of The MITRE Corporation, and ATT&amp;CK content is © The MITRE Corporation, used under its terms of use. All study content is original.</p>
+        <p>© 2026 SudoStudy. All rights reserved.</p>
+      </div>
     </div>
   </footer>
   <script src="assets/waitlist-config.js"></script>
   <script src="assets/landing.js"></script>
+  <script src="assets/schools.js"></script>
 </body>
 </html>

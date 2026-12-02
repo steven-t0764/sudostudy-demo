@@ -1,0 +1,85 @@
+/* /new-home/ draft: home page for high school CS. Loads after schools.css and
+   tones it down (body.pro): calmer background, sans eyebrows, less glow. No inline styles (CSP). */
+
+/* base tone-down */
+.pro .hero { padding:88px 0 96px; }
+.pro .hero::after { display:none; }
+/* faded classroom photo behind the hero. The photo is small (661px wide), so it stays
+   blurred and dim; the overlay keeps the left (text) side dark for contrast. */
+.pro .hero-photo { position:absolute; inset:0; z-index:-4; background:url(hero-classroom.jpg?v=4) center 35%/cover no-repeat; opacity:.7; filter:grayscale(25%) blur(1.5px) brightness(.9); transform:scale(1.04); }
+/* extra blur that fades in toward the right edge */
+.pro .hero-blur { position:absolute; inset:0; z-index:-3; backdrop-filter:blur(9px); -webkit-backdrop-filter:blur(9px); mask-image:linear-gradient(90deg,transparent 30%,#000 80%); -webkit-mask-image:linear-gradient(90deg,transparent 30%,#000 80%); }
+.pro .hero-shade { position:absolute; inset:0; z-index:-2; background:
+    linear-gradient(90deg,var(--bg) 0%,rgb(14 15 17/88%) 38%,rgb(14 15 17/55%) 70%,rgb(14 15 17/38%) 100%),
+    linear-gradient(180deg,rgb(14 15 17/40%) 0%,transparent 28%,transparent 70%,var(--bg) 100%); }
+.pro .hero::before { background:radial-gradient(closest-side,rgb(229 36 59/13%),transparent); }
+.pro .eyebrow { font-family:inherit; font-size:.82rem; font-weight:650; letter-spacing:.06em; text-transform:uppercase; color:var(--red-hi); display:inline-flex; align-items:center; gap:10px; }
+.pro .dev { font-style:normal; font-size:.68rem; font-weight:600; letter-spacing:.04em; color:var(--muted); border:1px solid var(--line2); border-radius:999px; padding:2px 9px; }
+.pro h2, .pro .head h2 { font-weight:750; letter-spacing:-.022em; font-size:clamp(1.9rem,3.4vw,2.55rem); line-height:1.12; }
+.pro .accent { color:var(--red-hi); }
+.pro .btn.primary { box-shadow:0 4px 14px rgb(229 36 59/22%); }
+.pro .sec { padding-block:104px; }
+.pro .head { margin-bottom:44px; }
+.pro .head .sub { margin:0; }
+
+/* hero */
+.pro .hero > .wrap { position:relative; }
+.hero h1.journey-h > span { display:inline; white-space:normal; }
+.hero h1.journey-h { font-size:clamp(2.4rem,4.4vw,3.5rem); line-height:1.06; font-weight:750; letter-spacing:-.03em; margin:16px 0 20px; }
+.facts { list-style:none; display:flex; flex-wrap:wrap; gap:6px 22px; margin:18px 0 0; padding:0; color:var(--muted); font-size:.88rem; }
+.facts li { display:flex; align-items:center; gap:8px; }
+.facts li::before { content:''; width:6px; height:6px; border-radius:50%; background:var(--line2); }
+.facts li:first-child::before { background:var(--warn); }
+.facts a { color:var(--ink2); }
+
+.term .k { color:var(--red-hi); } .term .f { color:#8ab4ff; } .term .n { color:var(--warn); }
+
+/* hero: text only, photo shows on the right */
+.hero-solo { max-width:640px; }
+.pro .hero { padding:120px 0 128px; }
+
+/* teachers */
+.promises { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+.promise { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:28px; transition:border-color .2s; }
+.promise:hover { border-color:var(--line2); }
+.ic { display:grid; place-items:center; width:44px; height:44px; border-radius:11px; background:rgb(229 36 59/10%); color:var(--red-hi); border:1px solid rgb(229 36 59/22%); margin-bottom:18px; }
+.promise h3 { margin:0 0 8px; font-size:1.15rem; font-weight:700; letter-spacing:-.01em; }
+.promise p { margin:0; color:var(--ink2); font-size:.97rem; }
+/* four cards on the schools section */
+.promises.four { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.promises.four .promise { padding:24px; }
+@media (max-width:1100px){ .promises.four{ grid-template-columns:1fr 1fr; } }
+@media (max-width:860px){ .promises{ grid-template-columns:1fr; } }
+@media (max-width:600px){ .promises.four{ grid-template-columns:1fr; } }
+
+/* students */
+.ticks { list-style:none; margin:24px 0 0; padding:0; display:grid; gap:12px; }
+.ticks li { display:flex; gap:12px; align-items:flex-start; color:var(--ink); }
+.ticks li::before { content:''; flex:none; width:18px; height:18px; margin-top:3px; border-radius:50%; background:rgb(76 195 138/14%) center/10px no-repeat; border:1px solid rgb(76 195 138/45%);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2l2.2 2.2L9.5 3.6' fill='none' stroke='%234cc38a' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.pro .screen { border-radius:16px; box-shadow:0 24px 60px rgb(0 0 0/40%); }
+
+/* faq: heading left, questions right */
+.faq-grid { display:grid; grid-template-columns:.8fr 1.2fr; gap:56px; align-items:start; }
+.faq-grid .faq { margin:0; max-width:none; }
+.faq-grid .head { position:sticky; top:96px; }
+@media (max-width:860px){ .faq-grid{ grid-template-columns:1fr; gap:8px; } .faq-grid .head{ position:static; } }
+
+/* closing call to action */
+.cta { padding:104px 0; }
+.cta-box { display:grid; grid-template-columns:1.1fr 1fr; gap:40px; align-items:center; padding:48px; border-radius:20px; border:1px solid var(--line2);
+  background:radial-gradient(120% 140% at 100% 100%,rgb(229 36 59/14%),transparent 55%),var(--card); }
+.cta-box h2 { margin:10px 0 10px; }
+.cta-box .sub { margin:0; font-size:1rem; }
+.cta-box .wl { max-width:none; }
+@media (max-width:860px){ .cta-box{ grid-template-columns:1fr; padding:32px 24px; gap:24px; } }
+
+/* footer */
+.pro .foot { padding:48px 0 40px; }
+.foot-top { display:flex; justify-content:space-between; gap:40px; flex-wrap:wrap; padding-bottom:28px; border-bottom:1px solid var(--line); }
+.foot .about { color:var(--ink2); font-size:.95rem; max-width:56ch; margin:0; }
+.foot-links { display:flex; gap:24px; flex-wrap:wrap; align-items:flex-start; padding-top:8px; }
+.foot-links a { color:var(--ink2); text-decoration:none; font-size:.92rem; }
+.foot-links a:hover { color:var(--ink); }
+.legal { padding-top:22px; }
+.legal p { font-size:.78rem; color:var(--muted); max-width:110ch; margin:0 0 8px; }
