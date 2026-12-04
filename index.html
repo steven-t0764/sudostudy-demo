@@ -16,7 +16,7 @@
   <meta name="color-scheme" content="dark">
   <link rel="icon" href="assets/favicon.png?v=2" type="image/png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=2">
-  <link rel="stylesheet" href="assets/home.css?v=2">
+  <link rel="stylesheet" href="assets/home.css?v=3">
 </head>
 <body>
 
@@ -36,7 +36,7 @@
 
       <div class="nav-actions">
         <a href="#join" class="btn btn-primary btn-sm">Join the waitlist</a>
-        <button type="button" class="mobile-menu-btn" aria-label="Open menu" data-menu-toggle>Menu</button>
+        <button type="button" class="mobile-menu-btn" aria-controls="mobile-drawer" aria-expanded="false" data-menu-toggle>Menu</button>
       </div>
     </div>
 
@@ -76,7 +76,7 @@
 
           <div class="preview-tabs" role="tablist" aria-label="Product view previews">
             <button type="button" class="preview-tab active" data-panel="dashboard">Teacher Dashboard</button>
-            <button type="button" class="preview-tab" data-panel="gradebook">Gradebook &amp; CSV Export</button>
+            <button type="button" class="preview-tab" data-panel="gradebook">Gradebook <span class="tab-extra">&amp; CSV Export</span></button>
             <button type="button" class="preview-tab" data-panel="codestudio">Code Studio</button>
           </div>
 
@@ -189,7 +189,7 @@
                 <span class="mock-chip">Export CSV</span>
               </div>
 
-              <table class="mock-table">
+              <div class="table-scroll"><table class="mock-table">
                 <thead>
                   <tr>
                     <th>Student</th>
@@ -230,7 +230,7 @@
                     <td>87%</td>
                   </tr>
                 </tbody>
-              </table>
+              </table></div>
             </div>
           </div>
 
@@ -553,7 +553,7 @@
         <a href="#students">For students</a>
         <a href="#teachers">For teachers</a>
         <a href="#join">Waitlist</a>
-        <span>team@sudostudy.org</span>
+        <a href="mailto:team@sudostudy.org">team@sudostudy.org</a>
       </div>
     </div>
     <div class="container">
@@ -567,6 +567,6 @@
 
   <script src="assets/waitlist-config.js"></script>
   <script src="assets/landing.js?v=2"></script>
-  <script src="assets/home.js?v=1"></script>
+  <script src="assets/home.js?v=2"></script>
 </body>
 </html>

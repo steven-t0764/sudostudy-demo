@@ -14,9 +14,17 @@
   var drawer = document.getElementById("mobile-drawer");
   var toggle = document.querySelector("[data-menu-toggle]");
   if (drawer && toggle) {
-    toggle.addEventListener("click", function () { drawer.classList.toggle("open"); });
+    var setMenu = function (open) {
+      drawer.classList.toggle("open", open);
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.textContent = open ? "Close" : "Menu";
+    };
+    toggle.addEventListener("click", function () { setMenu(!drawer.classList.contains("open")); });
     drawer.querySelectorAll("a").forEach(function (a) {
-      a.addEventListener("click", function () { drawer.classList.remove("open"); });
+      a.addEventListener("click", function () { setMenu(false); });
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && drawer.classList.contains("open")) { setMenu(false); toggle.focus(); }
     });
   }
 })();
