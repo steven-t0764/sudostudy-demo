@@ -30,6 +30,8 @@
 
 html {
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%; /* stop iOS enlarging text in landscape */
+  text-size-adjust: 100%;
 }
 
 body {
@@ -78,6 +80,7 @@ footer .brand img { height: 24px; }
   top: 0;
   z-index: 40;
   background-color: rgba(13, 14, 16, 0.92);
+  -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
 }
@@ -1190,9 +1193,7 @@ footer {
   .mock-sidebar {
     display: none;
   }
-}
 
-@media (max-width: 768px) {
   .nav-links,
   .nav-login {
     display: none;
@@ -1203,7 +1204,9 @@ footer {
     align-items: center;
     justify-content: center;
   }
+}
 
+@media (max-width: 768px) {
   .steps-grid,
   .mock-subgrid,
   .studio-split {
@@ -1269,14 +1272,75 @@ footer {
 /* small-screen fixes */
 .btn { white-space: nowrap; }
 .role-pill, .quiz-topic-tag { font-size: 0.7rem; }
+.table-scroll { overflow-x: auto; } /* safety net if large text makes the gradebook wider than the phone */
+
+/* The drawer's plain-link styles outrank .btn-primary, so the button needs its own rule. */
+.mobile-drawer .mobile-drawer-actions .btn {
+  display: flex;
+  min-height: 48px;
+  padding: 12px 16px;
+  color: #fff;
+}
+
+@media (min-width: 961px) {
+  .mobile-drawer.open { display: none; }
+}
+
+/* Touch layouts: 44px tap targets, 12px minimum text, readable muted grey. */
+@media (max-width: 960px) {
+  :root { --text-muted: #8a92a0; } /* #6b7280 is under 4.5:1 on these backgrounds */
+  .mobile-drawer { max-height: calc(100vh - 69px); max-height: calc(100dvh - 69px); overflow-y: auto; }
+  .mobile-drawer a { padding: 14px 0; }
+  .mobile-menu-btn { min-height: 44px; min-width: 68px; font-size: 0.9rem; }
+  .navbar .brand, footer .brand { min-height: 44px; }
+  .nav-actions .btn, .wl .btn { min-height: 44px; }
+  .preview-tab { min-height: 44px; }
+  .footer-links { column-gap: 24px; row-gap: 0; }
+  .footer-links a { display: inline-flex; align-items: center; min-height: 44px; }
+  .mock-stat-label, .u5, .quiz-topic-tag, .quiz-topic-meta, .quiz-host-pill, .studio-pane-label { font-size: 0.75rem; }
+  .studio-pane-label { flex-wrap: wrap; column-gap: 16px; }
+  .closing-box .wl-msg { margin: 12px auto 0; font-size: 0.92rem; }
+}
+
+@media (max-width: 560px) {
+  h1, h2 { text-wrap: balance; }
+  .hero { padding-top: 44px; }
+  .hero-copy { margin-bottom: 40px; }
+
+  /* preview frame: three equal tabs, and less nested padding so content gets the width */
+  .app-frame-bar { padding: 8px; }
+  .preview-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; width: 100%; }
+  .preview-tab { padding: 6px 4px; line-height: 1.25; }
+  .tab-extra, .frame-badge { display: none; }
+  .app-frame-body { padding: 8px; }
+  .mock-main { padding: 14px 8px; }
+
+  /* checklist: drop the pretend buttons and hang the text beside the step number */
+  .u4 { padding: 4px; }
+  .mock-checklist-item { padding: 10px 6px; }
+  .mock-checklist-item > div { position: relative; padding-left: 32px; }
+  .mock-checklist-item .step-circle { position: absolute; left: 0; top: 0; margin: 0; }
+  .mock-checklist-item .mock-chip { display: none; }
+
+  .mock-table { font-size: 0.75rem; }
+  .mock-table th, .mock-table td { padding: 10px 3px; }
+  .mock-table td span { padding-left: 5px; padding-right: 5px; }
+  .studio-pane { padding: 12px; }
+
+  .live-quiz-card { padding: 24px 18px; }
+  .wl { flex-direction: column; }
+  .wl input[type=email] { flex: none; width: 100%; min-width: 0; min-height: 48px; }
+  .wl .btn { width: 100%; min-height: 48px; }
+}
+
 @media (max-width: 480px) {
   .nav-actions .btn-primary { display: none; }
   .nav-inner { height: 60px; }
   .brand img { height: 26px; }
-  .preview-tabs { gap: 4px; }
-  .preview-tab { padding: 6px 8px; }
-  .frame-badge { display: none; }
-  .mock-main { padding: 16px; }
-  .mock-checklist-item { flex-wrap: wrap; }
-  .mock-table { font-size: 0.78rem; }
+  .mobile-drawer { max-height: calc(100vh - 61px); max-height: calc(100dvh - 61px); }
+}
+
+/* above 480px the sticky bar already shows the waitlist button, so the drawer doesn't repeat it */
+@media (min-width: 481px) {
+  .mobile-drawer-actions { display: none; }
 }
