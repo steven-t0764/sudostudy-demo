@@ -1265,3 +1265,18 @@ footer {
 .wl-msg.ok { color: var(--green); }
 .wl-msg.err { color: #ff6b7d; }
 
+
+/* small-screen fixes */
+.btn { white-space: nowrap; }
+.role-pill, .quiz-topic-tag { font-size: 0.7rem; }
+@media (max-width: 480px) {
+  .nav-actions .btn-primary { display: none; }
+  .nav-inner { height: 60px; }
+  .brand img { height: 26px; }
+  .preview-tabs { gap: 4px; }
+  .preview-tab { padding: 6px 8px; }
+  .frame-badge { display: none; }
+  .mock-main { padding: 16px; }
+  .mock-checklist-item { flex-wrap: wrap; }
+  .mock-table { font-size: 0.78rem; }
+}
