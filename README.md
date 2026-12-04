@@ -4,9 +4,9 @@
 
 **Study cybersecurity by doing it.** SudoStudy is a hands-on cybersecurity platform for schools and computer science classrooms, starting with a full CompTIA Security+ track. Short lessons, spaced-repetition flashcards and practice questions sit next to guided labs in a simulated Linux terminal, so you practice the skill, not just the definition.
 
-**[Try the live demo →](https://steven-t0764.github.io/sudostudy-demo/demo/)** · [Project page](https://steven-t0764.github.io/sudostudy-demo/)
+**[sudostudy.org](https://sudostudy.org)** · Available to schools in early 2027. Join the waitlist on the site.
 
-> This is the public showcase. The full application is in active development in a private repository. The demo here is a small, separate build with sample content only.
+> This repository holds the public sudostudy.org website. The full application is in a private repository.
 
 ## What's inside the full app
 
@@ -33,19 +33,9 @@
 | ![SIEM console](screenshots/siem-console.png) | ![Challenges](screenshots/challenges.png) |
 | SIEM investigation | Challenges and streak |
 
-## The demo
+## The website
 
-The [demo](https://steven-t0764.github.io/sudostudy-demo/demo/) is plain HTML, CSS and JavaScript with no build step and no network calls. It includes:
-
-It is laid out like the full app:
-
-- **Learning path:** one sample module, *Identity and access management* (objective 4.5). Every check opens with a New topic intro and a "Learn this first" card, with the topic's lesson beside it. Check types: sorting, spot the issue, scenario, put in order and fill in.
-- **Terminal lab:** *Fix file permissions*, two guided tasks beside a simulated shell (`ls -l`, `id`, `cat`, `sudo -u`, `chmod`, `chgrp`, `chown`), with a "? Commands" panel (this lab's commands and a Linux cheat sheet).
-- **SOC lab:** *Password spray against the VPN*, a small Sudo SOC queue: alert queue, log search and a case workspace (guide, verdicts, lookups), then a scorecard and wrap-up questions.
-- **Flashcards:** six cards with flip and retry.
-- **For teachers:** what a class gets (planned features labeled Planned), a sample class period, and how each activity maps to objectives.
-
-Run it locally by serving the folder, for example `python3 -m http.server`, then open http://localhost:8000.
+sudostudy.org is plain HTML, CSS and JavaScript with no build step. Waitlist signups go to a Google Form. Run it locally by serving the folder, for example `python3 -m http.server`, then open http://localhost:8000.
 
 ## Roadmap
 
