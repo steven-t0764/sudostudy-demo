@@ -2,27 +2,26 @@
 
 # SudoStudy
 
-**Study cybersecurity by doing it.** SudoStudy is a hands-on cybersecurity platform for schools and computer science classrooms, starting with a full CompTIA Security+ track. Short lessons, spaced-repetition flashcards and practice questions sit next to guided labs in a simulated Linux terminal, so you practice the skill, not just the definition.
+**Computer science labs for high school classes.** Students write and run real Python in the browser and work through hands-on labs in a simulated terminal. Teachers assign, review and grade from one portal. Cybersecurity is one module, the part other platforms don't do well.
 
-**[sudostudy.org](https://sudostudy.org)** · Available to schools in early 2027. Join the waitlist on the site.
+**[sudostudy.org](https://sudostudy.org)** · Classroom pilot planned for spring 2027. Join the waitlist on the site.
 
 > This repository holds the public sudostudy.org website. The full application is in a private repository.
 
-## What's inside the full app
+## What we're building
 
 | | |
 | --- | --- |
-| **Security+ modules** | A module for every exam domain: short lessons with real-world examples, then activities (multiple choice, sorting, typed recall, permission scenarios). |
-| **Spaced-repetition flashcards** | Cards scheduled with [FSRS](https://github.com/open-spaced-repetition/ts-fsrs), so each card comes back right before you'd forget it. Includes an acronym drill. |
-| **Adaptive practice** | Quick practice picks questions from what you've missed and haven't seen. Every answer explains why each option is right or wrong. Misses wait in Review mistakes. |
-| **Mock exams** | Timed full, short and per-domain exams with a readiness estimate. |
-| **Guided terminal labs** | A simulated Linux shell for SSH hardening, file permissions, service failures, packages with `apt-get`, and a free-roam terminal sandbox. |
-| **SIEM investigations** | Triage alerts and search logs in a practice SIEM console: brute force, privilege escalation and more. |
-| **Challenges** | Capture-the-flag style puzzles, a daily challenge, and a study streak. |
-| **Career roadmaps** | Security Analyst, SOC Analyst and Cloud Security Engineer paths that link skills to labs. |
-| **Private by design** | No ads, no tracking. Progress is stored in your browser, with a downloadable backup. |
+| **Intro to Computer Science in Python** | A full course for any high school student. Units 1 to 3 are built; web basics and data and AI are planned. Each unit has short lessons, auto-checked missions, a project with a rubric and a teacher guide. |
+| **Code Missions and Code Studio** | Guided split-view missions checked by really running the student's code, plus a browser editor for Python, JavaScript and web pages. |
+| **Teacher portal** | Classes with join codes, assigning missions, labs or whole units, due dates, review work, a gradebook and a "who is struggling" signal. |
+| **Live Quiz** | A class quiz game the teacher hosts on the projector. |
+| **Guided terminal labs and challenges** | Permissions, service failures, network diagnosis and an optional cybersecurity module (SSH hardening, server triage, a free-roam sandbox) in a simulated shell. |
+| **Private by design** | No ads, no tracking. Runs in the browser, built for school Chromebooks. |
 
 ## Screens
+
+From the cybersecurity labs and the study tools in the demo.
 
 | | |
 | --- | --- |
@@ -39,15 +38,15 @@ sudostudy.org is plain HTML, CSS and JavaScript with no build step. Waitlist sig
 
 ## Roadmap
 
-- [x] Study core: FSRS flashcards, adaptive practice, review of mistakes, notes, learner dashboard
-- [x] Hands-on: guided Linux labs, terminal sandbox, SIEM investigations, challenges, career roadmaps, mock exams
-- [ ] **Now:** polish Security+ (review every module and lab, grow the question bank and performance-based questions)
-- [ ] Classroom tools: accounts, class codes and a teacher view
-- [ ] More courses and certification tracks, built the same hands-on way
+- [x] Hands-on labs in a simulated terminal, challenges, spaced-repetition study tools
+- [x] Python course units 1 to 3 and the teacher portal, running in the browser
+- [ ] **Now:** classroom server (accounts, roles, grading on the server) and a privacy review
+- [ ] Hosted demo with made-up data, checked on a Chromebook, a phone and a screen reader
+- [ ] Spring 2027: classroom pilot, then web basics and data and AI units
 
 ## Content and sources
 
-All study content is original. It is written from public sources: NIST publications and MITRE ATT&CK®. Security+ objective numbers follow a provisional SY0-801 mapping and are not confirmed by CompTIA.
+All study content is original. It is written from public sources: NIST publications and MITRE ATT&CK®. Standards alignments (CSTA, AP) and the Security+ objective numbers in the study tools are unverified until checked against the official documents.
 
 ## Legal
 
