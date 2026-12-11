@@ -1344,3 +1344,48 @@ footer {
 @media (min-width: 481px) {
   .mobile-drawer-actions { display: none; }
 }
+
+/* ===================================================================== */
+/* Interactive touches (assets/home-fx.js)                               */
+/* ===================================================================== */
+/* Soft glow that follows the mouse. Painted as a background layer so cards
+   need no extra markup. Mouse devices only. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .glow { transition: border-color 0.25s ease; }
+  .glow:hover {
+    border-color: var(--border-hover);
+    background-image: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(225, 29, 56, 0.17), transparent 70%);
+  }
+}
+
+/* "How it works": a line along the top fills as you scroll and each step
+   lights up. Only active when the script adds .fx, so no-JS stays visible. */
+.steps-grid { position: relative; }
+.steps-rail { display: none; }
+@media (min-width: 769px) {
+  .steps-grid.fx { padding-top: 22px; }
+  .steps-grid.fx .steps-rail {
+    display: block;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 3px;
+    border-radius: 3px;
+    background: var(--border);
+    overflow: hidden;
+  }
+  .steps-grid.fx .steps-rail::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--red);
+    transform-origin: left center;
+    transform: scaleX(var(--p, 0));
+  }
+}
+.steps-grid.fx .step-card {
+  opacity: 0.45;
+  transition: opacity 0.4s ease, border-color 0.4s ease;
+}
+.steps-grid.fx .step-card.on { opacity: 1; border-color: var(--border-hover); }
